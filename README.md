@@ -8,7 +8,7 @@
 ![OpenAPI](https://img.shields.io/badge/OpenAPI-3.1.0-6BA539)
 ![Docker](https://img.shields.io/badge/Docker-2496ED)
 ![Testcontainers](https://img.shields.io/badge/Testcontainers-integration_tests-291A3F)
-![Tests](https://img.shields.io/badge/Tests-539-success)
+![Tests](https://img.shields.io/badge/Tests-553-success)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 
 ---
@@ -40,9 +40,9 @@ Users create **workspaces**, invite other people with a secure invite code, and 
 | **Event scopes** | `GLOBAL` events are assigned to all current and future workspace users; `SPECIFIC` events to the owner who creates them plus the users the owner picks. Users only see events they are assigned to (`EventAccessService`, `EventServiceImpl`). |
 | **Time zones** | Event dates are sent with an offset (`yyyy-MM-dd'T'HH:mm±HH:mm`, parsed strictly by `EventOffsetDateTimeDeserializer`) and stored in UTC. `DAY` / `WEEK` / `MONTH` ranges are computed in the client's IANA time zone (`EventPeriodResolver`). |
 | **Limits** | 50 users and 100 events per workspace, events at most 12 months ahead, page size capped at 100, all configured in `application.yml`. |
-| **Uniform errors** | One `ErrorCode` enum (42 codes), one `GlobalExceptionHandler`, one JSON body (`ApiError`) with field-level details for validation errors. |
+| **Uniform errors** | One `ErrorCode` enum (45 codes), one `GlobalExceptionHandler`, one JSON body (`ApiError`) with field-level details for validation errors. |
 | **Schema under control** | Flyway owns the schema (`V1__init_schema.sql`, 7 tables) and Hibernate only validates it (`ddl-auto: validate`). |
-| **Tests** | 539 tests: controller, service, repository and end-to-end tests, with repositories and end-to-end flows running on a real PostgreSQL 18 through Testcontainers. |
+| **Tests** | 553 tests: controller, service, repository and end-to-end tests, with repositories and end-to-end flows running on a real PostgreSQL 18 through Testcontainers. |
 
 ---
 
@@ -217,18 +217,18 @@ Flyway creates the schema on startup. The API runs on `http://localhost:8080`.
 Docker must be running: repository and end-to-end tests start PostgreSQL 18 with Testcontainers. No `.env` is needed; the `test` profile provides every value.
 
 ```bash
-./mvnw test      # 526 unit and layered integration tests
-./mvnw verify    # the same, plus 13 end-to-end tests
+./mvnw test      # 538 unit and layered integration tests
+./mvnw verify    # the same, plus 15 end-to-end tests
 ```
 
 | Layer | Tools | Tests |
 |---|---|---|
-| Controller | `@WebMvcTest` + MockMvc | 164 |
+| Controller | `@WebMvcTest` + MockMvc | 171 |
 | Service | JUnit 5 + Mockito | 199 |
 | Repository | `@DataJpaTest` + Testcontainers | 92 |
-| Other units | JUnit 5 (validators, loaders, utilities, date and period handling) | 71 |
-| End-to-end | `@SpringBootTest` + TestRestTemplate + Testcontainers | 13 |
-| **Total** | | **539** |
+| Other units | JUnit 5 (validators, loaders, utilities, date and period handling) | 76 |
+| End-to-end | `@SpringBootTest` + TestRestTemplate + Testcontainers | 15 |
+| **Total** | | **553** |
 
 ---
 

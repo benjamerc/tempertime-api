@@ -114,7 +114,7 @@ A protected endpoint rejects the request with `401 Unauthorized` and:
 - [`ACCESS_TOKEN_EXPIRED`](#appendix-c-global-error-table) when the access token has expired;
 - [`ACCESS_TOKEN_INVALID`](#appendix-c-global-error-table) when the `Authorization` header is missing or does not start with `Bearer `, or when the access token is invalid (bad signature, malformed).
 
-These two errors apply to every endpoint outside `/auth/` and are not repeated in each endpoint's error table. The token is checked on every path whenever an `Authorization: Bearer ...` header is present, so a public endpoint (including `/auth/`) called with an expired or invalid token also returns these errors. Send public requests without the header.
+These two errors apply to every endpoint outside `/auth/` and are not repeated in each endpoint's error table. A public endpoint (`/auth/`, Swagger UI and the OpenAPI description) ignores an expired, invalid or malformed access token and behaves as if the `Authorization` header were absent.
 
 The server reads the user's id and role from the access token and does not look the user up when authenticating. If the user has deleted the account, an endpoint that loads the user returns `404 USER_NOT_FOUND` until the token expires.
 
@@ -162,7 +162,7 @@ Query parameters:
 
 These parameters are not listed in the OpenAPI description (`/v3/api-docs`), because the `Pageable` parameter is hidden there, but the endpoints accept them.
 
-The code does not restrict `sort` to a list of fields. A field that does not exist has no specific error mapping and falls into the generic handler, which returns `500 INTERNAL_ERROR` (see [Appendix C](#appendix-c-global-error-table)).
+The code does not restrict `sort` to a list of fields. A field that does not exist, or an expression that is not a field (for example `LENGTH(title)`), returns `400 INVALID_REQUEST_PARAMETER` (see [Appendix C](#appendix-c-global-error-table)). A direction other than `asc` or `desc` is read as a field name, so it returns the same error.
 
 Response structure:
 
@@ -1704,6 +1704,8 @@ The owner cannot leave the workspace or be removed from it, and cannot delete th
 | 404 | `WORKSPACE_INVITE_CODE_NOT_FOUND` | Workspace invite code not found |
 | 404 | `EVENT_NOT_FOUND` | Event not found |
 | 404 | `USER_NOT_ASSIGNED_TO_EVENT` | User is not assigned to this event |
+| 404 | `RESOURCE_NOT_FOUND` | Requested resource not found |
+| 405 | `METHOD_NOT_ALLOWED` | HTTP method not supported for this endpoint |
 | 409 | `EMAIL_ALREADY_EXISTS` | This email is already registered |
 | 409 | `USER_ALREADY_IN_WORKSPACE` | User already belongs to this workspace |
 | 409 | `WORKSPACE_INVITE_CODE_DISABLED` | This workspace invite code is disabled |
@@ -1712,13 +1714,16 @@ The owner cannot leave the workspace or be removed from it, and cannot delete th
 | 409 | `WORKSPACE_NOT_ARCHIVED` | Workspace must be archived before deletion |
 | 409 | `WORKSPACE_OWNER_RESTRICTION` | Account deletion is restricted while owning one or more workspaces |
 | 409 | `EVENT_NOT_ASSIGNABLE` | Users can only be assigned to SPECIFIC events |
+| 415 | `UNSUPPORTED_MEDIA_TYPE` | Unsupported request Content-Type |
 | 500 | `INTERNAL_ERROR` | Internal server error. Please try again later |
 
 Notes:
 
 - `WORKSPACE_ACCESS_DENIED` can carry a more specific message in [4.6](#46-assign-users-to-an-event).
 - `EMAIL_NOT_FOUND` and `ACCESS_DENIED` are mapped by the code but no endpoint is expected to return them: login reports an unknown email as `BAD_CREDENTIALS`, and every user has the `USER` role that the endpoints require.
-- `INTERNAL_ERROR` is returned for every exception without a specific mapping (`@ExceptionHandler(Exception.class)`), including invite code encryption and hashing failures. Because the handler has no mappings for Spring MVC's own errors, client mistakes such as an unknown path, an unsupported HTTP method, an unsupported `Content-Type` or a `sort` on an unknown field also return `500 INTERNAL_ERROR` instead of 404, 405, 415 or 400.
+- `INTERNAL_ERROR` is returned for every exception without a specific mapping (`@ExceptionHandler(Exception.class)`), including invite code encryption and hashing failures.
+- `RESOURCE_NOT_FOUND` is returned for an unknown path, `METHOD_NOT_ALLOWED` for an HTTP method the path does not support and `UNSUPPORTED_MEDIA_TYPE` for a `Content-Type` the endpoint does not accept. They are not repeated in each endpoint's error table. Authentication is checked first, so outside the public paths a request without a valid access token gets `401` instead.
+- `INVALID_REQUEST_PARAMETER` is also returned for a `sort` on an unknown field (see [0.5](#05-pagination)).
 
 ## Appendix D. End-to-end flow
 
