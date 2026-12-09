@@ -47,14 +47,16 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public AuthRegisterResponse register(AuthRegisterRequest request) {
 
-        if (userRepository.existsByEmail(request.email())) {
+        String email = inputNormalizer.normalizeEmail(request.email());
+
+        if (userRepository.existsByEmail(email)) {
             throw new EmailAlreadyExistsException();
         }
 
         passwordValidator.validate(request.password());
 
         User user = User.builder()
-                .email(inputNormalizer.normalize(request.email()))
+                .email(email)
                 .firstName(inputNormalizer.normalize(request.firstName()))
                 .lastName(inputNormalizer.normalize(request.lastName()))
                 .passwordHash(passwordEncoder.encode(request.password()))
@@ -68,7 +70,7 @@ public class AuthServiceImpl implements AuthService {
 
         Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
-                        request.email(),
+                        inputNormalizer.normalizeEmail(request.email()),
                         request.password()
                 )
         );
