@@ -4,7 +4,7 @@
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.5-6DB33F)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-4169E1)
 ![JWT](https://img.shields.io/badge/Auth-JWT-black)
-![OpenAPI](https://img.shields.io/badge/OpenAPI-3.0.1-6BA539)
+![OpenAPI](https://img.shields.io/badge/OpenAPI-3.1.0-6BA539)
 ![Tests](https://img.shields.io/badge/Tests-539-success)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 
@@ -42,6 +42,7 @@ Tempertime allows users to create workspaces, manage group events, assign partic
 
 ### Database
 - PostgreSQL 18
+- Flyway (migrations)
 - Testcontainers PostgreSQL (testing)
 
 ### Authentication & Security
