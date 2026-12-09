@@ -2,7 +2,7 @@
 
 ![Java](https://img.shields.io/badge/Java-17-orange)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.5-6DB33F)
-![MySQL](https://img.shields.io/badge/MySQL-8-4479A1)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-4169E1)
 ![JWT](https://img.shields.io/badge/Auth-JWT-black)
 ![OpenAPI](https://img.shields.io/badge/OpenAPI-3.0.1-6BA539)
 ![Tests](https://img.shields.io/badge/Tests-531-success)
@@ -41,8 +41,8 @@ Tempertime allows users to create workspaces, manage group events, assign partic
 - Hibernate
 
 ### Database
-- MySQL 8
-- H2 (testing)
+- PostgreSQL 18
+- Testcontainers PostgreSQL (testing)
 
 ### Authentication & Security
 - JWT Authentication
@@ -109,10 +109,12 @@ The project includes a multi-layered testing strategy covering persistence, busi
 
 | Layer            | Tools                              | Purpose                       |
 |------------------|------------------------------------|-------------------------------|
-| Repository Tests | @DataJpaTest + H2                  | Database interaction testing  |
+| Repository Tests | @DataJpaTest + Testcontainers      | Database interaction testing  |
 | Service Tests    | JUnit 5 + Mockito                  | Business logic isolation      |
 | Controller Tests | @WebMvcTest + MockMvc              | API endpoint validation       |
 | E2E Tests        | @SpringBootTest + TestRestTemplate | Full application flow testing |
+
+Repository and E2E tests run against a PostgreSQL 18 container (Testcontainers), so Docker must be running to run the tests.
 
 ### Metrics
 
@@ -181,7 +183,7 @@ A template file is provided:
 ### Prerequisites
 - Java 17+
 - Maven 3.8+
-- MySQL 8+
+- PostgreSQL 18, or Docker
 
 ### 1. Clone repository
 ```bash
@@ -193,9 +195,30 @@ cd tempertime-api
 Create `.env` from `.env.example`
 
 ### 3. Create database
+With Docker (password taken from your `DB_PASSWORD` environment variable):
+```bash
+docker run -d --name tempertime-postgres \
+  -p 5432:5432 \
+  -e POSTGRES_DB=tempertime_db \
+  -e POSTGRES_USER=postgres \
+  -e POSTGRES_PASSWORD="$DB_PASSWORD" \
+  -v tempertime-pgdata:/var/lib/postgresql \
+  postgres:18
+```
+
+Or with a local PostgreSQL 18:
 ```sql
 CREATE DATABASE tempertime_db;
 ```
+
+Database variables in `.env`:
+```
+DB_URL=jdbc:postgresql://localhost:5432/tempertime_db
+DB_USERNAME=postgres
+DB_PASSWORD=your_password
+```
+
+Flyway applies the schema automatically on startup.
 
 ### 4. Run application
 ```bash
