@@ -23,16 +23,24 @@ import com.tempertime.tempertime_api.workspaces.exception.*;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.hibernate.query.sqm.PathElementException;
+import org.hibernate.query.sqm.UnknownPathException;
+import org.springframework.dao.InvalidDataAccessApiUsageException;
+import org.springframework.data.mapping.PropertyReferenceException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.servlet.NoHandlerFoundException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.time.ZoneId;
 import java.util.List;
@@ -585,6 +593,84 @@ public class GlobalExceptionHandler {
                 ErrorCode.INVALID_REQUEST_PARAMETER,
                 ErrorCode.INVALID_REQUEST_PARAMETER.getDefaultMessage(),
                 HttpStatus.BAD_REQUEST,
+                request
+        );
+    }
+
+    // Invalid sort property in a derived query (sort direction typos are parsed as properties)
+    @ExceptionHandler(PropertyReferenceException.class)
+    public ResponseEntity<ApiError> handlePropertyReference(
+            PropertyReferenceException ex,
+            HttpServletRequest request
+    ) {
+        return buildErrorResponse(
+                ErrorCode.INVALID_REQUEST_PARAMETER,
+                ErrorCode.INVALID_REQUEST_PARAMETER.getDefaultMessage(),
+                HttpStatus.BAD_REQUEST,
+                request
+        );
+    }
+
+    // Invalid sort property in a @Query; any other misuse stays a 500
+    @ExceptionHandler(InvalidDataAccessApiUsageException.class)
+    public ResponseEntity<ApiError> handleInvalidDataAccessApiUsage(
+            InvalidDataAccessApiUsageException ex,
+            HttpServletRequest request
+    ) {
+        Throwable cause = ex.getMostSpecificCause();
+        boolean invalidSort = cause instanceof PathElementException
+                || cause instanceof UnknownPathException
+                || String.valueOf(ex.getMessage()).startsWith("Sort expression");
+
+        if (!invalidSort) {
+            return handleUnexpected(ex, request);
+        }
+
+        return buildErrorResponse(
+                ErrorCode.INVALID_REQUEST_PARAMETER,
+                ErrorCode.INVALID_REQUEST_PARAMETER.getDefaultMessage(),
+                HttpStatus.BAD_REQUEST,
+                request
+        );
+    }
+
+    // ===================== Request Mapping Exceptions =====================
+
+    @ExceptionHandler({NoHandlerFoundException.class, NoResourceFoundException.class})
+    public ResponseEntity<ApiError> handleResourceNotFound(
+            Exception ex,
+            HttpServletRequest request
+    ) {
+        return buildErrorResponse(
+                ErrorCode.RESOURCE_NOT_FOUND,
+                ErrorCode.RESOURCE_NOT_FOUND.getDefaultMessage(),
+                HttpStatus.NOT_FOUND,
+                request
+        );
+    }
+
+    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+    public ResponseEntity<ApiError> handleMethodNotSupported(
+            HttpRequestMethodNotSupportedException ex,
+            HttpServletRequest request
+    ) {
+        return buildErrorResponse(
+                ErrorCode.METHOD_NOT_ALLOWED,
+                ErrorCode.METHOD_NOT_ALLOWED.getDefaultMessage(),
+                HttpStatus.METHOD_NOT_ALLOWED,
+                request
+        );
+    }
+
+    @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
+    public ResponseEntity<ApiError> handleMediaTypeNotSupported(
+            HttpMediaTypeNotSupportedException ex,
+            HttpServletRequest request
+    ) {
+        return buildErrorResponse(
+                ErrorCode.UNSUPPORTED_MEDIA_TYPE,
+                ErrorCode.UNSUPPORTED_MEDIA_TYPE.getDefaultMessage(),
+                HttpStatus.UNSUPPORTED_MEDIA_TYPE,
                 request
         );
     }

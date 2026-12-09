@@ -66,6 +66,9 @@ public enum ErrorCode {
     MISSING_REQUEST_PARAMETER("Missing required request parameter"),
     INVALID_REQUEST_PARAMETER("Invalid request parameter value"),
     VALIDATION_ERROR("Validation failed for the request"),
+    RESOURCE_NOT_FOUND("Requested resource not found"),
+    METHOD_NOT_ALLOWED("HTTP method not supported for this endpoint"),
+    UNSUPPORTED_MEDIA_TYPE("Unsupported request Content-Type"),
     INTERNAL_ERROR("Internal server error. Please try again later");
 
     private final String defaultMessage;
