@@ -267,6 +267,42 @@ public class AuthControllerTest {
 
             verify(authService).login(any());
         }
+
+        @Test
+        void shouldReturn405_whenHttpMethodIsNotSupported() throws Exception {
+
+            mockMvc.perform(get("/api/auth/login"))
+                    .andExpect(status().isMethodNotAllowed())
+                    .andExpect(jsonPath("$.code").value(ErrorCode.METHOD_NOT_ALLOWED.name()))
+                    .andExpect(jsonPath("$.path").value("/api/auth/login"));
+
+            verify(authService, never()).login(any());
+        }
+
+        @Test
+        void shouldReturn415_whenContentTypeIsNotSupported() throws Exception {
+
+            mockMvc.perform(post("/api/auth/login")
+                            .contentType(MediaType.APPLICATION_XML)
+                            .content("<login/>"))
+                    .andExpect(status().isUnsupportedMediaType())
+                    .andExpect(jsonPath("$.code").value(ErrorCode.UNSUPPORTED_MEDIA_TYPE.name()));
+
+            verify(authService, never()).login(any());
+        }
+    }
+
+    @Nested
+    class UnknownRouteTests {
+
+        @Test
+        void shouldReturn404_whenRouteDoesNotExist() throws Exception {
+
+            mockMvc.perform(get("/api/auth/unknown"))
+                    .andExpect(status().isNotFound())
+                    .andExpect(jsonPath("$.code").value(ErrorCode.RESOURCE_NOT_FOUND.name()))
+                    .andExpect(jsonPath("$.path").value("/api/auth/unknown"));
+        }
     }
 
     @Nested

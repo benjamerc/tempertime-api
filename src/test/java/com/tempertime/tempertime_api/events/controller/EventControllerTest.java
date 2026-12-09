@@ -7,6 +7,7 @@ import com.tempertime.tempertime_api.common.pagination.PageResponse;
 import com.tempertime.tempertime_api.events.data.EventTestDataProvider;
 import com.tempertime.tempertime_api.events.domain.Event;
 import com.tempertime.tempertime_api.events.domain.EventPeriod;
+import com.tempertime.tempertime_api.events.domain.EventUser;
 import com.tempertime.tempertime_api.events.dto.response.EventAssignedUserResponse;
 import com.tempertime.tempertime_api.events.dto.response.EventAssignUserResponse;
 import com.tempertime.tempertime_api.events.dto.response.EventCreateResponse;
@@ -32,12 +33,16 @@ import com.tempertime.tempertime_api.workspaces.domain.Workspace;
 import com.tempertime.tempertime_api.workspaces.exception.WorkspaceAccessDeniedException;
 import com.tempertime.tempertime_api.workspaces.exception.WorkspaceNotFoundException;
 import com.tempertime.tempertime_api.workspaces.exception.WorkspaceRoleDeniedException;
+import org.hibernate.query.sqm.PathElementException;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.dao.InvalidDataAccessApiUsageException;
+import org.springframework.data.mapping.PropertyReferenceException;
+import org.springframework.data.util.TypeInformation;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
@@ -418,6 +423,64 @@ public class EventControllerTest {
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_NOT_FOUND.name()));
 
             verify(currentUserProvider).getUserId();
+            verify(eventService).getEvents(eq(workspaceId), eq(userId), any(), any(), any(), any());
+        }
+
+        @Test
+        @WithMockUser(roles = "USER")
+        void shouldReturn400_whenSortPropertyIsInvalid() throws Exception {
+
+            Long userId = 1L;
+            Long workspaceId = 1L;
+
+            when(currentUserProvider.getUserId()).thenReturn(userId);
+            doThrow(new InvalidDataAccessApiUsageException("Invalid sort",
+                    new IllegalArgumentException(new PathElementException("Could not resolve attribute 'foo'"))))
+                    .when(eventService).getEvents(eq(workspaceId), eq(userId), any(), any(), any(), any());
+
+            mockMvc.perform(get("/api/workspaces/{workspaceId}/events", workspaceId)
+                            .param("sort", "foo"))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.code").value(ErrorCode.INVALID_REQUEST_PARAMETER.name()));
+
+            verify(eventService).getEvents(eq(workspaceId), eq(userId), any(), any(), any(), any());
+        }
+
+        @Test
+        @WithMockUser(roles = "USER")
+        void shouldReturn400_whenSortExpressionIsNotAProperty() throws Exception {
+
+            Long userId = 1L;
+            Long workspaceId = 1L;
+
+            when(currentUserProvider.getUserId()).thenReturn(userId);
+            doThrow(new InvalidDataAccessApiUsageException(
+                    "Sort expression 'LENGTH(title): ASC' must only contain property references"))
+                    .when(eventService).getEvents(eq(workspaceId), eq(userId), any(), any(), any(), any());
+
+            mockMvc.perform(get("/api/workspaces/{workspaceId}/events", workspaceId)
+                            .param("sort", "LENGTH(title)"))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.code").value(ErrorCode.INVALID_REQUEST_PARAMETER.name()));
+
+            verify(eventService).getEvents(eq(workspaceId), eq(userId), any(), any(), any(), any());
+        }
+
+        @Test
+        @WithMockUser(roles = "USER")
+        void shouldReturn500_whenDataAccessMisuseIsNotSortRelated() throws Exception {
+
+            Long userId = 1L;
+            Long workspaceId = 1L;
+
+            when(currentUserProvider.getUserId()).thenReturn(userId);
+            doThrow(new InvalidDataAccessApiUsageException("The given id must not be null"))
+                    .when(eventService).getEvents(eq(workspaceId), eq(userId), any(), any(), any(), any());
+
+            mockMvc.perform(get("/api/workspaces/{workspaceId}/events", workspaceId))
+                    .andExpect(status().isInternalServerError())
+                    .andExpect(jsonPath("$.code").value(ErrorCode.INTERNAL_ERROR.name()));
+
             verify(eventService).getEvents(eq(workspaceId), eq(userId), any(), any(), any(), any());
         }
     }
@@ -1197,6 +1260,27 @@ public class EventControllerTest {
                     .andExpect(jsonPath("$.code").value(ErrorCode.EVENT_NOT_FOUND.name()));
 
             verify(currentUserProvider).getUserId();
+            verify(eventService).getEventAssignedUsers(eq(workspaceId), eq(eventId), eq(userId), any());
+        }
+
+        @Test
+        @WithMockUser(roles = "USER")
+        void shouldReturn400_whenSortPropertyIsInvalid() throws Exception {
+
+            Long userId = 1L;
+            Long workspaceId = 1L;
+            Long eventId = 1L;
+
+            when(currentUserProvider.getUserId()).thenReturn(userId);
+            doThrow(new PropertyReferenceException("foo", TypeInformation.of(EventUser.class), List.of()))
+                    .when(eventService).getEventAssignedUsers(eq(workspaceId), eq(eventId), eq(userId), any());
+
+            mockMvc.perform(get("/api/workspaces/{workspaceId}/events/{eventId}/users",
+                            workspaceId, eventId)
+                            .param("sort", "foo"))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.code").value(ErrorCode.INVALID_REQUEST_PARAMETER.name()));
+
             verify(eventService).getEventAssignedUsers(eq(workspaceId), eq(eventId), eq(userId), any());
         }
     }
