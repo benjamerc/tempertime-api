@@ -210,4 +210,79 @@ public class AuthIT {
         assertThat(profileResponse.getBody()).isNotNull();
         assertThat(profileResponse.getBody().email()).isEqualTo("john.doe@example.com");
     }
+
+    @Test
+    void shouldIgnoreInvalidAccessToken_whenEndpointIsPublic() {
+
+        // Register with an invalid token
+        HttpEntity<AuthRegisterRequest> registerRequest = new HttpEntity<>(
+                new AuthRegisterRequest("john.doe@example.com", "John", "Doe", "Password123"),
+                integrationTestSupport.bearerHeaders("invalid.access.token")
+        );
+
+        ResponseEntity<AuthRegisterResponse> registerResponse = restTemplate.exchange(
+                "/api/auth/register",
+                HttpMethod.POST,
+                registerRequest,
+                AuthRegisterResponse.class
+        );
+
+        assertThat(registerResponse.getStatusCode()).isEqualTo(HttpStatus.CREATED);
+
+        // Login with an invalid token
+        HttpEntity<AuthLoginRequest> loginRequest = new HttpEntity<>(
+                new AuthLoginRequest("john.doe@example.com", "Password123"),
+                integrationTestSupport.bearerHeaders("invalid.access.token")
+        );
+
+        ResponseEntity<AuthTokenResponse> loginResponse = restTemplate.exchange(
+                "/api/auth/login",
+                HttpMethod.POST,
+                loginRequest,
+                AuthTokenResponse.class
+        );
+
+        assertThat(loginResponse.getStatusCode()).isEqualTo(HttpStatus.OK);
+        assertThat(loginResponse.getBody()).isNotNull();
+
+        // Refresh with an invalid token
+        HttpEntity<AuthRefreshTokenRequest> refreshRequest = new HttpEntity<>(
+                new AuthRefreshTokenRequest(UUID.fromString(loginResponse.getBody().refreshToken())),
+                integrationTestSupport.bearerHeaders("invalid.access.token")
+        );
+
+        ResponseEntity<AuthTokenResponse> refreshResponse = restTemplate.exchange(
+                "/api/auth/refresh",
+                HttpMethod.POST,
+                refreshRequest,
+                AuthTokenResponse.class
+        );
+
+        assertThat(refreshResponse.getStatusCode()).isEqualTo(HttpStatus.OK);
+
+        // OpenAPI docs with an invalid token
+        ResponseEntity<String> docsResponse = restTemplate.exchange(
+                "/v3/api-docs",
+                HttpMethod.GET,
+                new HttpEntity<>(integrationTestSupport.bearerHeaders("invalid.access.token")),
+                String.class
+        );
+
+        assertThat(docsResponse.getStatusCode()).isEqualTo(HttpStatus.OK);
+    }
+
+    @Test
+    void shouldReturn401_whenProtectedEndpointIsCalledWithInvalidAccessToken() {
+
+        ResponseEntity<String> profileResponse = restTemplate.exchange(
+                "/api/users/me",
+                HttpMethod.GET,
+                new HttpEntity<>(integrationTestSupport.bearerHeaders("invalid.access.token")),
+                String.class
+        );
+
+        assertThat(profileResponse.getStatusCode()).isEqualTo(HttpStatus.UNAUTHORIZED);
+        assertThat(profileResponse.getBody()).contains("\"code\":\"ACCESS_TOKEN_INVALID\"");
+        assertThat(profileResponse.getBody()).contains("\"path\":\"/api/users/me\"");
+    }
 }
