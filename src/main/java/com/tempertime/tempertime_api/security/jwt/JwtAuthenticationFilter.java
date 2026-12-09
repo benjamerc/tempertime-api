@@ -2,7 +2,6 @@ package com.tempertime.tempertime_api.security.jwt;
 
 import com.tempertime.tempertime_api.common.error.model.ErrorCode;
 import com.tempertime.tempertime_api.security.core.CustomUserDetails;
-import com.tempertime.tempertime_api.security.exception.AccessTokenExpiredException;
 import com.tempertime.tempertime_api.security.exception.AccessTokenInvalidException;
 import com.tempertime.tempertime_api.users.domain.User;
 import com.tempertime.tempertime_api.users.domain.UserRole;
@@ -55,28 +54,29 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         String token = authHeader.substring(7);
 
-        // Validate the token and extract claims
-        Claims claims;
+        // On an invalid token, continue unauthenticated: public endpoints ignore it,
+        // protected ones get a 401 from the entry point using the error code set here
+        CustomUserDetails userDetails;
         try {
-            claims = accessTokenService.validateAccessToken(token);
+            Claims claims = accessTokenService.validateAccessToken(token);
+            userDetails = buildUserFromClaims(claims);
         }
         catch (ExpiredJwtException ex) {
             // Mark request as having an expired token
             SecurityContextHolder.clearContext();
             request.setAttribute(SecurityRequestAttributes.SECURITY_ERROR_CODE.name(),
                     ErrorCode.ACCESS_TOKEN_EXPIRED);
-            throw new AccessTokenExpiredException(ex);
+            filterChain.doFilter(request, response);
+            return;
         }
-        catch (JwtException | IllegalArgumentException ex) {
+        catch (JwtException | IllegalArgumentException | AccessTokenInvalidException ex) {
             // Mark request as having an invalid token
             SecurityContextHolder.clearContext();
             request.setAttribute(SecurityRequestAttributes.SECURITY_ERROR_CODE.name(),
                     ErrorCode.ACCESS_TOKEN_INVALID);
-            throw new AccessTokenInvalidException(ex);
+            filterChain.doFilter(request, response);
+            return;
         }
-
-        // Build CustomUserDetails from token claims
-        CustomUserDetails userDetails = buildUserFromClaims(claims);
 
         // Set authentication if not already present
         if (SecurityContextHolder.getContext().getAuthentication() == null) {
