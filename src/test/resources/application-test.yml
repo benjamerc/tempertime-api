@@ -18,6 +18,9 @@ spring:
     init:
       mode: never
 
+  flyway:
+    enabled: false
+
 application:
   cors:
     allowed-origins: http://localhost:3000
