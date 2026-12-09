@@ -5,7 +5,7 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-4169E1)
 ![JWT](https://img.shields.io/badge/Auth-JWT-black)
 ![OpenAPI](https://img.shields.io/badge/OpenAPI-3.0.1-6BA539)
-![Tests](https://img.shields.io/badge/Tests-531-success)
+![Tests](https://img.shields.io/badge/Tests-539-success)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 
 ---
@@ -26,7 +26,7 @@ Tempertime allows users to create workspaces, manage group events, assign partic
 - Global and user-specific event management
 - Event filtering with timezone-aware date handling
 - Layered architecture using domain-oriented feature organization
-- Comprehensive testing strategy with 531 automated tests
+- Comprehensive testing strategy with 539 automated tests
 - RESTful API design with validation and global exception handling
 
 ---
@@ -118,9 +118,9 @@ Repository and E2E tests run against a PostgreSQL 18 container (Testcontainers),
 
 ### Metrics
 
-- 518 unit and layered integration tests
+- 526 unit and layered integration tests
 - 13 end-to-end tests
-- 531 total automated tests
+- 539 total automated tests
 
 ### Running Tests
 
