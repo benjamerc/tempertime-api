@@ -1,10 +1,13 @@
 # Tempertime API
 
 ![Java](https://img.shields.io/badge/Java-17-orange)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.5-6DB33F)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.5.10-6DB33F)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-4169E1)
+![Flyway](https://img.shields.io/badge/Flyway-migrations-CC0200)
 ![JWT](https://img.shields.io/badge/Auth-JWT-black)
 ![OpenAPI](https://img.shields.io/badge/OpenAPI-3.1.0-6BA539)
+![Docker](https://img.shields.io/badge/Docker-2496ED)
+![Testcontainers](https://img.shields.io/badge/Testcontainers-integration_tests-291A3F)
 ![Tests](https://img.shields.io/badge/Tests-539-success)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 
@@ -14,189 +17,175 @@
 
 REST API for collaborative event and workspace management, built with Java and Spring Boot.
 
-Tempertime allows users to create workspaces, manage group events, assign participants, and securely handle authentication and authorization using JWT-based security.
+Users create **workspaces**, invite other people with a secure invite code, and organize **events** inside each workspace. An event is either **global** (every workspace user takes part) or **specific** (the owner plus the users the owner assigns). Every user can then see their own agenda, per workspace or across all their workspaces, by day, week or month in their own time zone.
+
+- **Accounts:** register, log in, refresh and log out, update the profile, change the password, delete the account.
+- **Workspaces:** create, update, archive, unarchive and delete; list them filtered by role and archived state.
+- **Memberships:** join with an invite code, list users, remove a user, leave a workspace.
+- **Invite codes:** read, enable, disable and regenerate (owner only).
+- **Events:** create, update and delete (owner only); list and read the events you are assigned to.
+- **Assignments:** global events reach every member automatically, including members who join later; specific events get users assigned and removed by the owner.
+- **My agenda:** one endpoint lists the user's events across every workspace, filtered by `DAY`, `WEEK`, `MONTH` or `ALL`.
 
 ---
 
-## Features
+## Highlights
 
-- JWT-based authentication with refresh token rotation
-- Role-based workspace access control
-- Workspace invitation system using secure invite codes
-- Global and user-specific event management
-- Event filtering with timezone-aware date handling
-- Layered architecture using domain-oriented feature organization
-- Comprehensive testing strategy with 539 automated tests
-- RESTful API design with validation and global exception handling
+| Area | How it works, and where |
+|---|---|
+| **Refresh token rotation** | Refresh tokens are random UUIDs and only their SHA-256 hash is stored. Every refresh revokes the token it used and issues a new pair; changing the password revokes all of the user's refresh tokens (`RefreshTokenServiceImpl`, `UserServiceImpl`). |
+| **Stateless JWT security** | `JwtAuthenticationFilter` validates the access token and builds the user from its claims (`sub`, `id`, `role`), with no session and no database lookup. 401/403 responses use the same JSON error body as the rest of the API. |
+| **Invite codes** | 12-character codes from `SecureRandom` (`WorkspaceInviteCodeGenerator`), stored twice: a SHA-256 hash to find the workspace when someone joins (`WorkspaceInviteCodeLoader`), and an AES/GCM ciphertext so the owner can read the code again (`WorkspaceInviteCodeSecurityServiceImpl`). |
+| **Workspace roles** | `OWNER` and `MEMBER`, checked in the service layer (`WorkspaceAccessService`, `WorkspaceAuthorizationService`). The owner cannot leave or be removed, a workspace must be archived before deletion, and an owner cannot delete the account while owning workspaces. |
+| **Event scopes** | `GLOBAL` events are assigned to all current and future workspace users; `SPECIFIC` events to the owner who creates them plus the users the owner picks. Users only see events they are assigned to (`EventAccessService`, `EventServiceImpl`). |
+| **Time zones** | Event dates are sent with an offset (`yyyy-MM-dd'T'HH:mm±HH:mm`, parsed strictly by `EventOffsetDateTimeDeserializer`) and stored in UTC. `DAY` / `WEEK` / `MONTH` ranges are computed in the client's IANA time zone (`EventPeriodResolver`). |
+| **Limits** | 50 users and 100 events per workspace, events at most 12 months ahead, page size capped at 100, all configured in `application.yml`. |
+| **Uniform errors** | One `ErrorCode` enum (42 codes), one `GlobalExceptionHandler`, one JSON body (`ApiError`) with field-level details for validation errors. |
+| **Schema under control** | Flyway owns the schema (`V1__init_schema.sql`, 7 tables) and Hibernate only validates it (`ddl-auto: validate`). |
+| **Tests** | 539 tests: controller, service, repository and end-to-end tests, with repositories and end-to-end flows running on a real PostgreSQL 18 through Testcontainers. |
 
 ---
 
 ## Tech Stack
 
-### Backend
-- Java 17
-- Spring Boot 3.5
-- Spring Security
-- Spring Data JPA
-- Hibernate
-
-### Database
-- PostgreSQL 18
-- Flyway (migrations)
-- Testcontainers PostgreSQL (testing)
-
-### Authentication & Security
-- JWT Authentication
-- Spring Security
-- BCrypt password hashing
-
-### Testing
-- JUnit 5
-- Mockito
-- MockMvc
-- TestRestTemplate
-
-### Build Tools
-- Maven
-- MapStruct
-- Lombok
+| Layer | Technology |
+|---|---|
+| Language and framework | Java 17, Spring Boot 3.5.10 (Web, Data JPA, Security, Validation) |
+| Database | PostgreSQL 18, Flyway |
+| Authentication | JWT (jjwt 0.13.0), BCrypt |
+| Mapping | MapStruct 1.6.3, Lombok |
+| API docs | springdoc-openapi 2.8.17 (OpenAPI 3.1.0, Swagger UI) |
+| Testing | JUnit 5, Mockito, MockMvc, TestRestTemplate, Testcontainers |
+| Build | Maven (Maven Wrapper included) |
 
 ---
 
 ## Architecture
 
-The backend follows a layered architecture with clear separation of responsibilities and domain-oriented feature organization.
+Layered architecture (controller → service → repository) with packages organized by feature domain rather than by technical layer.
 
-```text
-External Client
-       ↓
-Controller Layer
-       ↓
-Service Layer
-       ↓
-Repository Layer
+```mermaid
+flowchart LR
+    client["HTTP client"] --> filter["JwtAuthenticationFilter<br/>Spring Security"]
+    filter --> controllers["Controllers<br/>/api"]
+    controllers --> services["Services<br/>business rules and workspace authorization"]
+    services --> repos["Spring Data JPA repositories"]
+    repos --> db[("PostgreSQL 18<br/>Flyway")]
+    controllers -. exceptions .-> handler["GlobalExceptionHandler<br/>ApiError"]
 ```
 
-The project is organized by feature domains rather than technical layers, improving modularity and maintainability.
+| Domain | Responsibility |
+|---|---|
+| auth | Registration, login, token refresh and logout |
+| users | User profile, password change and account deletion |
+| workspaces | Workspaces, memberships, roles and invite codes |
+| events | Events, assignments, period filtering and the cross-workspace agenda |
+| security | Security configuration, JWT, refresh tokens and security error handling |
+| common | Error model, validation, hashing, colors, normalization and pagination |
+| config | CORS and OpenAPI configuration |
 
-| Domain     | Responsibility                                                 |
-|------------|----------------------------------------------------------------|
-| auth       | Authentication workflows and user session management           |
-| users      | User profile and account management                            |
-| workspaces | Workspace management, memberships and invitation codes         |
-| events     | Event management, assignments and filtering                    |
-| security   | Security infrastructure (JWT, Spring Security, access control) |
-| common     | Shared utilities, validation and reusable components           |
-| config     | Application configuration (CORS, OpenAPI setup)                |
+### Domain model
 
----
-
-## Security
-
-- JWT-based authentication and authorization
-- Refresh token rotation with automatic token revocation
-- SHA-256 hashing for refresh token persistence
-- BCrypt hashing for user password persistence
-- Dual-storage strategy for workspace invitation codes using SHA-256 hashing for validation and AES/GCM encryption for secure owner retrieval
-- Role-based access control for workspace operations
-- DTO validation and business rule enforcement
-- Database-level integrity constraints for data consistency and uniqueness enforcement
-
----
-
-## Testing
-
-The project includes a multi-layered testing strategy covering persistence, business logic, controllers, and end-to-end flows.
-
-| Layer            | Tools                              | Purpose                       |
-|------------------|------------------------------------|-------------------------------|
-| Repository Tests | @DataJpaTest + Testcontainers      | Database interaction testing  |
-| Service Tests    | JUnit 5 + Mockito                  | Business logic isolation      |
-| Controller Tests | @WebMvcTest + MockMvc              | API endpoint validation       |
-| E2E Tests        | @SpringBootTest + TestRestTemplate | Full application flow testing |
-
-Repository and E2E tests run against a PostgreSQL 18 container (Testcontainers), so Docker must be running to run the tests.
-
-### Metrics
-
-- 526 unit and layered integration tests
-- 13 end-to-end tests
-- 539 total automated tests
-
-### Running Tests
-
-```bash
-mvn test
-mvn verify
+```mermaid
+erDiagram
+    USERS ||--o{ WORKSPACE_USER : "is member"
+    WORKSPACES ||--o{ WORKSPACE_USER : has
+    WORKSPACES ||--|| WORKSPACE_CODE : "invite code"
+    WORKSPACES ||--o{ EVENTS : contains
+    EVENTS ||--o{ EVENT_USER : "assigned to"
+    USERS ||--o{ EVENT_USER : attends
+    USERS ||--o{ REFRESH_TOKENS : owns
 ```
+
+`workspace_user` holds the role (`OWNER` or `MEMBER`) and `event_user` holds the assignments of users to events.
 
 ---
 
 ## API Documentation
 
-The API exposes 32 RESTful endpoints covering authentication, workspace management, event handling, user management, and invitation workflows.
+The API exposes 32 RESTful endpoints. Only `/api/auth/**` and the API docs are public; everything else needs `Authorization: Bearer <accessToken>`.
 
-Key capabilities:
-- Authentication & authorization (JWT-based security and access control)
-- Request/response schemas with examples
-- Input validation and business rules
-- Structured error handling with HTTP status codes and custom error codes
-- Pagination, sorting, and filtering mechanisms
-- Timezone-aware event querying (ISO 8601)
+| Group | Base path | Endpoints |
+|---|---|---|
+| Authentication | `/api/auth` | 4 |
+| Users | `/api/users/me` | 5 |
+| Workspaces | `/api/workspaces` | 15 |
+| Events | `/api/workspaces/{workspaceId}/events` | 8 |
+| **Total** | | **32** |
 
-### Interactive Documentation (Swagger UI)
+- **Full reference:** [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md): every endpoint, its validation rules, error codes, limits and examples.
+- **Interactive:** Swagger UI at `http://localhost:8080/swagger-ui/index.html` and the OpenAPI spec at `http://localhost:8080/v3/api-docs` when running locally.
 
-- Available at `/swagger-ui/index.html` when running locally.
-
-### Manual Documentation (Spanish)
-
-- API reference (Google Docs):  
-  https://docs.google.com/document/d/1R9-2Gw6VUBjBQMVe5Jg1e5ZjyboWMcSxQgum1Riyetc/edit?usp=sharing
-
-- PDF version:  
-  https://drive.google.com/file/d/10X_37pL1V-T367wsqL-Zi9xBNV8k4Lup/view?usp=sharing
-
----
-
-## Environment Variables
-
-A template file is provided:
+### Example: log in
 
 ```bash
-.env.example
+curl -X POST http://localhost:8080/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email": "john.doe@example.com", "password": "S3curePassw0rd"}'
 ```
 
-| Variable                         | Description                                     |
-|----------------------------------|-------------------------------------------------|
-| ALLOWED_ORIGINS                  | Allowed frontend origins for CORS configuration |
-| DB_URL                           | Database connection URL                         |
-| DB_USERNAME                      | Database user                                   |
-| DB_PASSWORD                      | Database password                               |
-| JWT_SECRET_KEY                   | JWT signing key                                 |
-| JWT_EXPIRATION                   | Access token expiration (ms)                    |
-| JWT_REFRESH_EXPIRATION           | Refresh token expiration (ms)                   |
-| WORKSPACE_INVITE_CODE_SECRET_KEY | AES key for invitation codes                    |
+```json
+{
+  "accessToken": "eyJhbGciOi...",
+  "refreshToken": "3f1c2b7e-8d4a-4c1e-9b6f-2a1d0e9b7c34"
+}
+```
+
+Every error has the same shape:
+
+```json
+{
+  "code": "VALIDATION_ERROR",
+  "message": "Validation failed for the request",
+  "path": "/api/auth/login",
+  "timestamp": "2026-12-09T19:58:06.997162Z",
+  "details": [{ "field": "password", "message": "Password is required" }]
+}
+```
 
 ---
 
-## Installation & Running
+## Getting Started
 
 ### Prerequisites
+
 - Java 17+
-- Maven 3.8+
-- PostgreSQL 18, or Docker
+- Docker (for PostgreSQL and for the tests), or a local PostgreSQL 18
+- Maven is optional: the repository includes the Maven Wrapper
 
 ### 1. Clone repository
+
 ```bash
 git clone https://github.com/benjamerc/tempertime-api.git
 cd tempertime-api
 ```
 
 ### 2. Configure environment
-Create `.env` from `.env.example`
 
-### 3. Create database
+Create `.env` from `.env.example` and fill in your values. The application reads environment variables and does not load `.env` by itself, so export them in your shell (or set them in your IDE's run configuration):
+
+```bash
+cp .env.example .env
+set -a; source .env; set +a
+```
+
+| Variable | Description |
+|---|---|
+| `ALLOWED_ORIGINS` | Allowed frontend origins for CORS (comma-separated) |
+| `DB_URL` | JDBC URL, e.g. `jdbc:postgresql://localhost:5432/tempertime_db` |
+| `DB_USERNAME` | Database user |
+| `DB_PASSWORD` | Database password |
+| `JWT_SECRET_KEY` | JWT signing key, used as raw text, at least 32 bytes |
+| `JWT_EXPIRATION` | Access token expiration (ms) |
+| `JWT_REFRESH_EXPIRATION` | Refresh token expiration (ms) |
+| `WORKSPACE_INVITE_CODE_SECRET_KEY` | Base64-encoded AES key for invite codes |
+
+`openssl rand -base64 32` produces a valid value for either key.
+
+### 3. Start PostgreSQL
+
 With Docker (password taken from your `DB_PASSWORD` environment variable):
+
 ```bash
 docker run -d --name tempertime-postgres \
   -p 5432:5432 \
@@ -208,28 +197,38 @@ docker run -d --name tempertime-postgres \
 ```
 
 Or with a local PostgreSQL 18:
+
 ```sql
 CREATE DATABASE tempertime_db;
 ```
 
-Database variables in `.env`:
-```
-DB_URL=jdbc:postgresql://localhost:5432/tempertime_db
-DB_USERNAME=postgres
-DB_PASSWORD=your_password
-```
-
-Flyway applies the schema automatically on startup.
-
 ### 4. Run application
+
 ```bash
-mvn spring-boot:run
+./mvnw spring-boot:run      # Windows: mvnw.cmd spring-boot:run
 ```
 
-App runs on:
+Flyway creates the schema on startup. The API runs on `http://localhost:8080`.
+
+---
+
+## Testing
+
+Docker must be running: repository and end-to-end tests start PostgreSQL 18 with Testcontainers. No `.env` is needed; the `test` profile provides every value.
+
+```bash
+./mvnw test      # 526 unit and layered integration tests
+./mvnw verify    # the same, plus 13 end-to-end tests
 ```
-http://localhost:8080
-```
+
+| Layer | Tools | Tests |
+|---|---|---|
+| Controller | `@WebMvcTest` + MockMvc | 164 |
+| Service | JUnit 5 + Mockito | 199 |
+| Repository | `@DataJpaTest` + Testcontainers | 92 |
+| Other units | JUnit 5 (validators, loaders, utilities, date and period handling) | 71 |
+| End-to-end | `@SpringBootTest` + TestRestTemplate + Testcontainers | 13 |
+| **Total** | | **539** |
 
 ---
 
@@ -237,13 +236,10 @@ http://localhost:8080
 
 Developed by Benjamín Merchán
 
-GitHub: https://github.com/benjamerc  
-Email: benjaminmerchan1@gmail.com
+GitHub: https://github.com/benjamerc
 
 ---
 
 ## License
 
 This project is licensed under the MIT License.
-
-This project was developed for educational and portfolio purposes.
