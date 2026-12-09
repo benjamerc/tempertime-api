@@ -162,7 +162,7 @@ cd tempertime-api
 
 ### 2. Configure environment
 
-Create `.env` from `.env.example` and fill in your values. The application reads environment variables and does not load `.env` by itself, so export them in your shell (or set them in your IDE's run configuration):
+Create `.env` from `.env.example` and fill in your values. The application reads `.env` from the project root automatically, and real environment variables (for example in Render or Docker) take precedence over it:
 
 ```bash
 cp .env.example .env
