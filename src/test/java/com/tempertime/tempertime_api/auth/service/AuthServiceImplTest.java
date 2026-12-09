@@ -81,9 +81,9 @@ public class AuthServiceImplTest {
             User user = UserTestDataProvider.user(1L);
             AuthRegisterResponse response = new AuthRegisterResponse(user.getEmail());
 
+            when(inputNormalizer.normalizeEmail(request.email())).thenReturn(request.email());
             when(userRepository.existsByEmail(request.email())).thenReturn(false);
             doNothing().when(passwordValidator).validate(request.password());
-            when(inputNormalizer.normalize(request.email())).thenReturn(request.email());
             when(inputNormalizer.normalize(request.firstName())).thenReturn(request.firstName());
             when(inputNormalizer.normalize(request.lastName())).thenReturn(request.lastName());
             when(passwordEncoder.encode(request.password())).thenReturn("encodedPassword");
@@ -95,9 +95,9 @@ public class AuthServiceImplTest {
             assertThat(result).isNotNull();
             assertThat(result).usingRecursiveComparison().isEqualTo(response);
 
+            verify(inputNormalizer).normalizeEmail(request.email());
             verify(userRepository).existsByEmail(request.email());
             verify(passwordValidator).validate(request.password());
-            verify(inputNormalizer).normalize(request.email());
             verify(inputNormalizer).normalize(request.firstName());
             verify(inputNormalizer).normalize(request.lastName());
             verify(passwordEncoder).encode(request.password());
@@ -112,6 +112,7 @@ public class AuthServiceImplTest {
                     "test@mail.com", "John", "Doe", "Password123"
             );
 
+            when(inputNormalizer.normalizeEmail(request.email())).thenReturn(request.email());
             when(userRepository.existsByEmail(request.email())).thenReturn(true);
 
             assertThatThrownBy(() -> authService.register(request))
@@ -129,6 +130,7 @@ public class AuthServiceImplTest {
                     "test@mail.com", "John", "Doe", "badpassword"
             );
 
+            when(inputNormalizer.normalizeEmail(request.email())).thenReturn(request.email());
             when(userRepository.existsByEmail(request.email())).thenReturn(false);
             doThrow(new InvalidPasswordFormatException())
                     .when(passwordValidator).validate(request.password());
@@ -138,6 +140,28 @@ public class AuthServiceImplTest {
 
             verify(passwordValidator).validate(request.password());
             verify(userRepository, never()).save(any());
+        }
+
+        @Test
+        void shouldUseSameNormalizedEmail_whenEmailDiffersInCaseAndSpacing() {
+
+            AuthRegisterRequest paddedRequest = new AuthRegisterRequest(
+                    "  John@X.com ", "John", "Doe", "Password123"
+            );
+            AuthRegisterRequest lowercaseRequest = new AuthRegisterRequest(
+                    "john@x.com", "John", "Doe", "Password123"
+            );
+
+            when(inputNormalizer.normalizeEmail(anyString())).thenCallRealMethod();
+            when(userRepository.existsByEmail("john@x.com")).thenReturn(false);
+
+            authService.register(paddedRequest);
+            authService.register(lowercaseRequest);
+
+            verify(userRepository, times(2)).existsByEmail("john@x.com");
+            verify(userRepository, times(2)).save(argThat(user ->
+                    "john@x.com".equals(user.getEmail())
+            ));
         }
     }
 
@@ -181,6 +205,27 @@ public class AuthServiceImplTest {
 
             verify(accessTokenService, never()).createAccessToken(any());
             verify(refreshTokenService, never()).createRefreshToken(any());
+        }
+
+        @Test
+        void shouldAuthenticateWithSameNormalizedEmail_whenEmailDiffersInCaseAndSpacing() {
+
+            AuthLoginRequest paddedRequest = new AuthLoginRequest("  John@X.com ", "Password123");
+            AuthLoginRequest lowercaseRequest = new AuthLoginRequest("john@x.com", "Password123");
+            User user = UserTestDataProvider.user(1L);
+            CustomUserDetails userDetails = new CustomUserDetails(user);
+            Authentication authentication = mock(Authentication.class);
+
+            when(inputNormalizer.normalizeEmail(anyString())).thenCallRealMethod();
+            when(authenticationManager.authenticate(any())).thenReturn(authentication);
+            when(authentication.getPrincipal()).thenReturn(userDetails);
+
+            authService.login(paddedRequest);
+            authService.login(lowercaseRequest);
+
+            verify(authenticationManager, times(2)).authenticate(argThat(auth ->
+                    "john@x.com".equals(auth.getPrincipal())
+            ));
         }
     }
 
