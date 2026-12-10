@@ -67,7 +67,7 @@ Layered architecture (controller → service → repository) with packages organ
 ```mermaid
 flowchart LR
     client["HTTP client"] --> filter["JwtAuthenticationFilter<br/>Spring Security"]
-    filter --> controllers["Controllers<br/>/api"]
+    filter --> controllers["Controllers<br/>/api/v1"]
     controllers --> services["Services<br/>business rules and workspace authorization"]
     services --> repos["Spring Data JPA repositories"]
     repos --> db[("PostgreSQL 18<br/>Flyway")]
@@ -103,14 +103,14 @@ erDiagram
 
 ## API Documentation
 
-The API exposes 32 RESTful endpoints. Only `/api/auth/**` and the API docs are public; everything else needs `Authorization: Bearer <accessToken>`.
+The API exposes 32 RESTful endpoints. Only `/api/v1/auth/**` and the API docs are public; everything else needs `Authorization: Bearer <accessToken>`.
 
 | Group | Base path | Endpoints |
 |---|---|---|
-| Authentication | `/api/auth` | 4 |
-| Users | `/api/users/me` | 5 |
-| Workspaces | `/api/workspaces` | 15 |
-| Events | `/api/workspaces/{workspaceId}/events` | 8 |
+| Authentication | `/api/v1/auth` | 4 |
+| Users | `/api/v1/users/me` | 5 |
+| Workspaces | `/api/v1/workspaces` | 15 |
+| Events | `/api/v1/workspaces/{workspaceId}/events` | 8 |
 | **Total** | | **32** |
 
 - **Full reference:** [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md): every endpoint, its validation rules, error codes, limits and examples.
@@ -119,7 +119,7 @@ The API exposes 32 RESTful endpoints. Only `/api/auth/**` and the API docs are p
 ### Example: log in
 
 ```bash
-curl -X POST http://localhost:8080/api/auth/login \
+curl -X POST http://localhost:8080/api/v1/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email": "john.doe@example.com", "password": "S3curePassw0rd"}'
 ```
@@ -137,7 +137,7 @@ Every error has the same shape:
 {
   "code": "VALIDATION_ERROR",
   "message": "Validation failed for the request",
-  "path": "/api/auth/login",
+  "path": "/api/v1/auth/login",
   "timestamp": "2026-12-09T19:58:06.997162Z",
   "details": [{ "field": "password", "message": "Password is required" }]
 }
