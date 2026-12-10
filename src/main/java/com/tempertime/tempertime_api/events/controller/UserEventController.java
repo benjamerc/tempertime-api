@@ -21,7 +21,7 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 
 @RestController
-@RequestMapping("/api/users/me/events")
+@RequestMapping("/users/me/events")
 @RequiredArgsConstructor
 public class UserEventController implements UserEventControllerDocs {
 

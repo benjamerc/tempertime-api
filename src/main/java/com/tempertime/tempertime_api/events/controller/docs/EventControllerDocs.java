@@ -56,7 +56,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "VALIDATION_ERROR",
                                                   "message": "Validation failed for the request",
-                                                  "path": "/api/workspaces/{workspaceId}/events",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": [
                                                     {
@@ -73,7 +73,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "INVALID_COLOR_FORMAT",
                                                   "message": "Invalid color format. Use a valid hexadecimal color code (#RRGGBB or #RGB)",
-                                                  "path": "/api/workspaces/{workspaceId}/events",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -85,7 +85,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "INVALID_EVENT_DATE_FORMAT",
                                                   "message": "The event date format is invalid. Use yyyy-MM-dd'T'HH:mm±HH:mm",
-                                                  "path": "/api/workspaces/{workspaceId}/events",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -97,7 +97,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "INVALID_EVENT_DATE_VALUE",
                                                   "message": "The event date value is invalid. Please provide a real calendar date",
-                                                  "path": "/api/workspaces/{workspaceId}/events",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -109,7 +109,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "EVENT_DATE_LIMIT_EXCEEDED",
                                                   "message": "Event date exceeds the maximum allowed range",
-                                                  "path": "/api/workspaces/{workspaceId}/events",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -130,7 +130,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_INVALID",
                                                   "message": "The access token is invalid",
-                                                  "path": "/api/workspaces/{workspaceId}/events",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -142,7 +142,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_EXPIRED",
                                                   "message": "The access token has expired",
-                                                  "path": "/api/workspaces/{workspaceId}/events",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -163,7 +163,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ACCESS_DENIED",
                                                   "message": "You do not have access to this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}/events",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -175,7 +175,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ROLE_DENIED",
                                                   "message": "Insufficient permissions for this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}/events",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -196,7 +196,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_NOT_FOUND",
                                                   "message": "Workspace not found",
-                                                  "path": "/api/workspaces/{workspaceId}/events",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -217,7 +217,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_EVENT_LIMIT_EXCEEDED",
                                                   "message": "This workspace has reached its maximum event limit",
-                                                  "path": "/api/workspaces/{workspaceId}/events",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -256,7 +256,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "INVALID_EVENT_PERIOD",
                                                   "message": "Event period must be DAY, WEEK, MONTH or ALL",
-                                                  "path": "/api/workspaces/{workspaceId}/events",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -268,7 +268,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "INVALID_TIME_ZONE",
                                                   "message": "Invalid time zone. Use a valid IANA time zone",
-                                                  "path": "/api/workspaces/{workspaceId}/events",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -280,7 +280,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "TIME_ZONE_MISSING",
                                                   "message": "Time zone is required for DAY, WEEK, or MONTH periods",
-                                                  "path": "/api/workspaces/{workspaceId}/events",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -301,7 +301,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_INVALID",
                                                   "message": "The access token is invalid",
-                                                  "path": "/api/workspaces/{workspaceId}/events",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -313,7 +313,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_EXPIRED",
                                                   "message": "The access token has expired",
-                                                  "path": "/api/workspaces/{workspaceId}/events",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -334,7 +334,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ACCESS_DENIED",
                                                   "message": "You do not have access to this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}/events",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -355,7 +355,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_NOT_FOUND",
                                                   "message": "Workspace not found",
-                                                  "path": "/api/workspaces/{workspaceId}/events",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -415,7 +415,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_INVALID",
                                                   "message": "The access token is invalid",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -427,7 +427,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_EXPIRED",
                                                   "message": "The access token has expired",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -448,7 +448,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ACCESS_DENIED",
                                                   "message": "You do not have access to this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -460,7 +460,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "EVENT_ACCESS_DENIED",
                                                   "message": "You do not have access to this event",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -481,7 +481,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_NOT_FOUND",
                                                   "message": "Workspace not found",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -493,7 +493,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "EVENT_NOT_FOUND",
                                                   "message": "Event not found",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -533,7 +533,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "VALIDATION_ERROR",
                                                   "message": "Validation failed for the request",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": [
                                                     {
@@ -550,7 +550,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "INVALID_COLOR_FORMAT",
                                                   "message": "Invalid color format. Use a valid hexadecimal color code (#RRGGBB or #RGB)",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -562,7 +562,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "INVALID_EVENT_DATE_FORMAT",
                                                   "message": "The event date format is invalid. Use yyyy-MM-dd'T'HH:mm±HH:mm",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -574,7 +574,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "INVALID_EVENT_DATE_VALUE",
                                                   "message": "The event date value is invalid. Please provide a real calendar date",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -586,7 +586,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "EVENT_DATE_LIMIT_EXCEEDED",
                                                   "message": "Event date exceeds the maximum allowed range",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -607,7 +607,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_INVALID",
                                                   "message": "The access token is invalid",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -619,7 +619,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_EXPIRED",
                                                   "message": "The access token has expired",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -640,7 +640,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ACCESS_DENIED",
                                                   "message": "You do not have access to this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -652,7 +652,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ROLE_DENIED",
                                                   "message": "Insufficient permissions for this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -673,7 +673,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_NOT_FOUND",
                                                   "message": "Workspace not found",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -685,7 +685,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "EVENT_NOT_FOUND",
                                                   "message": "Event not found",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -727,7 +727,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_INVALID",
                                                   "message": "The access token is invalid",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -739,7 +739,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_EXPIRED",
                                                   "message": "The access token has expired",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -760,7 +760,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ACCESS_DENIED",
                                                   "message": "You do not have access to this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -772,7 +772,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ROLE_DENIED",
                                                   "message": "Insufficient permissions for this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -793,7 +793,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_NOT_FOUND",
                                                   "message": "Workspace not found",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -805,7 +805,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "EVENT_NOT_FOUND",
                                                   "message": "Event not found",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -845,7 +845,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "VALIDATION_ERROR",
                                                   "message": "Validation failed for the request",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}/users",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}/users",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": [
                                                     {
@@ -871,7 +871,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_INVALID",
                                                   "message": "The access token is invalid",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}/users",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}/users",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -883,7 +883,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_EXPIRED",
                                                   "message": "The access token has expired",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}/users",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}/users",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -904,7 +904,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ACCESS_DENIED",
                                                   "message": "You do not have access to this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}/users",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}/users",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -916,7 +916,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ROLE_DENIED",
                                                   "message": "Insufficient permissions for this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}/users",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}/users",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -937,7 +937,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_NOT_FOUND",
                                                   "message": "Workspace not found",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}/users",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}/users",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -949,7 +949,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "EVENT_NOT_FOUND",
                                                   "message": "Event not found",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}/users",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}/users",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -970,7 +970,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "EVENT_NOT_ASSIGNABLE",
                                                   "message": "Users can only be assigned to SPECIFIC events",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}/users",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}/users",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1012,7 +1012,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_INVALID",
                                                   "message": "The access token is invalid",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}/users",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}/users",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1024,7 +1024,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_EXPIRED",
                                                   "message": "The access token has expired",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}/users",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}/users",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1045,7 +1045,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ACCESS_DENIED",
                                                   "message": "You do not have access to this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}/users",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}/users",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1057,7 +1057,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "EVENT_ACCESS_DENIED",
                                                   "message": "You do not have access to this event",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}/users",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}/users",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1078,7 +1078,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_NOT_FOUND",
                                                   "message": "Workspace not found",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}/users",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}/users",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1090,7 +1090,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "EVENT_NOT_FOUND",
                                                   "message": "Event not found",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}/users",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}/users",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1133,7 +1133,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_INVALID",
                                                   "message": "The access token is invalid",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}/users/{userId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}/users/{userId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1145,7 +1145,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_EXPIRED",
                                                   "message": "The access token has expired",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}/users/{userId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}/users/{userId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1166,7 +1166,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ACCESS_DENIED",
                                                   "message": "You do not have access to this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}/users/{userId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}/users/{userId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1178,7 +1178,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ROLE_DENIED",
                                                   "message": "Insufficient permissions for this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}/users/{userId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}/users/{userId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1199,7 +1199,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "USER_NOT_ASSIGNED_TO_EVENT",
                                                   "message": "User is not assigned to this event",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}/users/{userId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}/users/{userId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1211,7 +1211,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "EVENT_NOT_FOUND",
                                                   "message": "Event not found",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}/users/{userId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}/users/{userId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1223,7 +1223,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_NOT_FOUND",
                                                   "message": "Workspace not found",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}/users/{userId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}/users/{userId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1244,7 +1244,7 @@ public interface EventControllerDocs {
                                                 {
                                                   "code": "EVENT_NOT_ASSIGNABLE",
                                                   "message": "Users can only be assigned to SPECIFIC events",
-                                                  "path": "/api/workspaces/{workspaceId}/events/{eventId}/users/{userId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/events/{eventId}/users/{userId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }

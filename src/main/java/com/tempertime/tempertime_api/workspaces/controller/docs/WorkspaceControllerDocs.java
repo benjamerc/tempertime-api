@@ -52,7 +52,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "VALIDATION_ERROR",
                                                   "message": "Validation failed for the request",
-                                                  "path": "/api/workspaces",
+                                                  "path": "/api/v1/workspaces",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": [
                                                     {
@@ -69,7 +69,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "INVALID_COLOR_FORMAT",
                                                   "message": "Invalid color format. Use a valid hexadecimal color code (#RRGGBB or #RGB)",
-                                                  "path": "/api/workspaces",
+                                                  "path": "/api/v1/workspaces",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -90,7 +90,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_INVALID",
                                                   "message": "The access token is invalid",
-                                                  "path": "/api/workspaces",
+                                                  "path": "/api/v1/workspaces",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -102,7 +102,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_EXPIRED",
                                                   "message": "The access token has expired",
-                                                  "path": "/api/workspaces",
+                                                  "path": "/api/v1/workspaces",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -135,7 +135,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_INVALID",
                                                   "message": "The access token is invalid",
-                                                  "path": "/api/workspaces",
+                                                  "path": "/api/v1/workspaces",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -147,7 +147,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_EXPIRED",
                                                   "message": "The access token has expired",
-                                                  "path": "/api/workspaces",
+                                                  "path": "/api/v1/workspaces",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -189,7 +189,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_INVALID",
                                                   "message": "The access token is invalid",
-                                                  "path": "/api/workspaces/{workspaceId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -201,7 +201,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_EXPIRED",
                                                   "message": "The access token has expired",
-                                                  "path": "/api/workspaces/{workspaceId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -222,7 +222,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ACCESS_DENIED",
                                                   "message": "You do not have access to this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -243,7 +243,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_NOT_FOUND",
                                                   "message": "Workspace not found",
-                                                  "path": "/api/workspaces/{workspaceId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -279,7 +279,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "VALIDATION_ERROR",
                                                   "message": "Validation failed for the request",
-                                                  "path": "/api/workspaces/{workspaceId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": [
                                                     {
@@ -296,7 +296,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "INVALID_COLOR_FORMAT",
                                                   "message": "Invalid color format. Use a valid hexadecimal color code (#RRGGBB or #RGB)",
-                                                  "path": "/api/workspaces/{workspaceId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -317,7 +317,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_INVALID",
                                                   "message": "The access token is invalid",
-                                                  "path": "/api/workspaces/{workspaceId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -329,7 +329,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_EXPIRED",
                                                   "message": "The access token has expired",
-                                                  "path": "/api/workspaces/{workspaceId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -350,7 +350,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ACCESS_DENIED",
                                                   "message": "You do not have access to this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -362,7 +362,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ROLE_DENIED",
                                                   "message": "Insufficient permissions for this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -383,7 +383,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_NOT_FOUND",
                                                   "message": "Workspace not found",
-                                                  "path": "/api/workspaces/{workspaceId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -420,7 +420,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_INVALID",
                                                   "message": "The access token is invalid",
-                                                  "path": "/api/workspaces/{workspaceId}/archive",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/archive",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -432,7 +432,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_EXPIRED",
                                                   "message": "The access token has expired",
-                                                  "path": "/api/workspaces/{workspaceId}/archive",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/archive",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -453,7 +453,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ACCESS_DENIED",
                                                   "message": "You do not have access to this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}/archive",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/archive",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -465,7 +465,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ROLE_DENIED",
                                                   "message": "Insufficient permissions for this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}/archive",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/archive",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -486,7 +486,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_NOT_FOUND",
                                                   "message": "Workspace not found",
-                                                  "path": "/api/workspaces/{workspaceId}/archive",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/archive",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -522,7 +522,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_INVALID",
                                                   "message": "The access token is invalid",
-                                                  "path": "/api/workspaces/{workspaceId}/unarchive",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/unarchive",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -534,7 +534,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_EXPIRED",
                                                   "message": "The access token has expired",
-                                                  "path": "/api/workspaces/{workspaceId}/unarchive",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/unarchive",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -555,7 +555,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ACCESS_DENIED",
                                                   "message": "You do not have access to this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}/unarchive",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/unarchive",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -567,7 +567,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ROLE_DENIED",
                                                   "message": "Insufficient permissions for this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}/unarchive",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/unarchive",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -588,7 +588,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_NOT_FOUND",
                                                   "message": "Workspace not found",
-                                                  "path": "/api/workspaces/{workspaceId}/unarchive",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/unarchive",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -624,7 +624,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_INVALID",
                                                   "message": "The access token is invalid",
-                                                  "path": "/api/workspaces/{workspaceId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -636,7 +636,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_EXPIRED",
                                                   "message": "The access token has expired",
-                                                  "path": "/api/workspaces/{workspaceId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -657,7 +657,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ACCESS_DENIED",
                                                   "message": "You do not have access to this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -669,7 +669,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ROLE_DENIED",
                                                   "message": "Insufficient permissions for this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -690,7 +690,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_NOT_FOUND",
                                                   "message": "Workspace not found",
-                                                  "path": "/api/workspaces/{workspaceId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -711,7 +711,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_NOT_ARCHIVED",
                                                   "message": "Workspace must be archived before deletion",
-                                                  "path": "/api/workspaces/{workspaceId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -747,7 +747,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_INVALID",
                                                   "message": "The access token is invalid",
-                                                  "path": "/api/workspaces/{workspaceId}/invite-code",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/invite-code",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -759,7 +759,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_EXPIRED",
                                                   "message": "The access token has expired",
-                                                  "path": "/api/workspaces/{workspaceId}/invite-code",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/invite-code",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -780,7 +780,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ACCESS_DENIED",
                                                   "message": "You do not have access to this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}/invite-code",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/invite-code",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -792,7 +792,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ROLE_DENIED",
                                                   "message": "Insufficient permissions for this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}/invite-code",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/invite-code",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -813,7 +813,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_NOT_FOUND",
                                                   "message": "Workspace not found",
-                                                  "path": "/api/workspaces/{workspaceId}/invite-code",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/invite-code",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -825,7 +825,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_INVITE_CODE_NOT_FOUND",
                                                   "message": "Workspace invite code not found",
-                                                  "path": "/api/workspaces/{workspaceId}/invite-code",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/invite-code",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -871,7 +871,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_INVALID",
                                                   "message": "The access token is invalid",
-                                                  "path": "/api/workspaces/{workspaceId}/invite-code/enable",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/invite-code/enable",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -883,7 +883,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_EXPIRED",
                                                   "message": "The access token has expired",
-                                                  "path": "/api/workspaces/{workspaceId}/invite-code/enable",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/invite-code/enable",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -904,7 +904,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ACCESS_DENIED",
                                                   "message": "You do not have access to this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}/invite-code/enable",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/invite-code/enable",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -916,7 +916,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ROLE_DENIED",
                                                   "message": "Insufficient permissions for this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}/invite-code/enable",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/invite-code/enable",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -937,7 +937,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_NOT_FOUND",
                                                   "message": "Workspace not found",
-                                                  "path": "/api/workspaces/{workspaceId}/invite-code/enable",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/invite-code/enable",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -949,7 +949,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_INVITE_CODE_NOT_FOUND",
                                                   "message": "Workspace invite code not found",
-                                                  "path": "/api/workspaces/{workspaceId}/invite-code/enable",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/invite-code/enable",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -995,7 +995,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_INVALID",
                                                   "message": "The access token is invalid",
-                                                  "path": "/api/workspaces/{workspaceId}/invite-code/disable",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/invite-code/disable",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1007,7 +1007,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_EXPIRED",
                                                   "message": "The access token has expired",
-                                                  "path": "/api/workspaces/{workspaceId}/invite-code/disable",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/invite-code/disable",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1028,7 +1028,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ACCESS_DENIED",
                                                   "message": "You do not have access to this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}/invite-code/disable",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/invite-code/disable",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1040,7 +1040,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ROLE_DENIED",
                                                   "message": "Insufficient permissions for this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}/invite-code/disable",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/invite-code/disable",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1061,7 +1061,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_NOT_FOUND",
                                                   "message": "Workspace not found",
-                                                  "path": "/api/workspaces/{workspaceId}/invite-code/disable",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/invite-code/disable",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1073,7 +1073,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_INVITE_CODE_NOT_FOUND",
                                                   "message": "Workspace invite code not found",
-                                                  "path": "/api/workspaces/{workspaceId}/invite-code/disable",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/invite-code/disable",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1109,7 +1109,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_INVALID",
                                                   "message": "The access token is invalid",
-                                                  "path": "/api/workspaces/{workspaceId}/invite-code/regenerate",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/invite-code/regenerate",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1121,7 +1121,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_EXPIRED",
                                                   "message": "The access token has expired",
-                                                  "path": "/api/workspaces/{workspaceId}/invite-code/regenerate",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/invite-code/regenerate",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1142,7 +1142,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ACCESS_DENIED",
                                                   "message": "You do not have access to this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}/invite-code/regenerate",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/invite-code/regenerate",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1154,7 +1154,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ROLE_DENIED",
                                                   "message": "Insufficient permissions for this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}/invite-code/regenerate",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/invite-code/regenerate",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1175,7 +1175,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_NOT_FOUND",
                                                   "message": "Workspace not found",
-                                                  "path": "/api/workspaces/{workspaceId}/invite-code/regenerate",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/invite-code/regenerate",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1187,7 +1187,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_INVITE_CODE_NOT_FOUND",
                                                   "message": "Workspace invite code not found",
-                                                  "path": "/api/workspaces/{workspaceId}/invite-code/regenerate",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/invite-code/regenerate",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1223,7 +1223,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "VALIDATION_ERROR",
                                                   "message": "Validation failed for the request",
-                                                  "path": "/api/workspaces/join",
+                                                  "path": "/api/v1/workspaces/join",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": [
                                                     {
@@ -1240,7 +1240,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "INVALID_WORKSPACE_INVITE_CODE",
                                                   "message": "The workspace invite code is invalid",
-                                                  "path": "/api/workspaces/join",
+                                                  "path": "/api/v1/workspaces/join",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1261,7 +1261,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_INVALID",
                                                   "message": "The access token is invalid",
-                                                  "path": "/api/workspaces/join",
+                                                  "path": "/api/v1/workspaces/join",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1273,7 +1273,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_EXPIRED",
                                                   "message": "The access token has expired",
-                                                  "path": "/api/workspaces/join",
+                                                  "path": "/api/v1/workspaces/join",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1294,7 +1294,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_INVITE_CODE_DISABLED",
                                                   "message": "This workspace invite code is disabled",
-                                                  "path": "/api/workspaces/join",
+                                                  "path": "/api/v1/workspaces/join",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1306,7 +1306,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "USER_ALREADY_IN_WORKSPACE",
                                                   "message": "User already belongs to this workspace",
-                                                  "path": "/api/workspaces/join",
+                                                  "path": "/api/v1/workspaces/join",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1318,7 +1318,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_CAPACITY_EXCEEDED",
                                                   "message": "This workspace has reached its maximum user capacity",
-                                                  "path": "/api/workspaces/join",
+                                                  "path": "/api/v1/workspaces/join",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1353,7 +1353,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_INVALID",
                                                   "message": "The access token is invalid",
-                                                  "path": "/api/workspaces/{workspaceId}/users",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/users",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1365,7 +1365,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_EXPIRED",
                                                   "message": "The access token has expired",
-                                                  "path": "/api/workspaces/{workspaceId}/users",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/users",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1386,7 +1386,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ACCESS_DENIED",
                                                   "message": "You do not have access to this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}/users",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/users",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1407,7 +1407,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_NOT_FOUND",
                                                   "message": "Workspace not found",
-                                                  "path": "/api/workspaces/{workspaceId}/users",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/users",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1447,7 +1447,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_INVALID",
                                                   "message": "The access token is invalid",
-                                                  "path": "/api/workspaces/{workspaceId}/users/{userId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/users/{userId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1459,7 +1459,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_EXPIRED",
                                                   "message": "The access token has expired",
-                                                  "path": "/api/workspaces/{workspaceId}/users/{userId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/users/{userId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1480,7 +1480,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ACCESS_DENIED",
                                                   "message": "You do not have access to this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}/users/{userId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/users/{userId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1492,7 +1492,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ROLE_DENIED",
                                                   "message": "Insufficient permissions for this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}/users/{userId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/users/{userId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1504,7 +1504,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_OPERATION_NOT_ALLOWED",
                                                   "message": "This workspace operation is not allowed",
-                                                  "path": "/api/workspaces/{workspaceId}/users/{userId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/users/{userId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1525,7 +1525,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_NOT_FOUND",
                                                   "message": "Workspace not found",
-                                                  "path": "/api/workspaces/{workspaceId}/users/{userId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/users/{userId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1537,7 +1537,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_USER_NOT_FOUND",
                                                   "message": "User not found in this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}/users/{userId}",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/users/{userId}",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1577,7 +1577,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_INVALID",
                                                   "message": "The access token is invalid",
-                                                  "path": "/api/workspaces/{workspaceId}/users/me",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/users/me",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1589,7 +1589,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_EXPIRED",
                                                   "message": "The access token has expired",
-                                                  "path": "/api/workspaces/{workspaceId}/users/me",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/users/me",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1610,7 +1610,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_ACCESS_DENIED",
                                                   "message": "You do not have access to this workspace",
-                                                  "path": "/api/workspaces/{workspaceId}/users/me",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/users/me",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1622,7 +1622,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_OPERATION_NOT_ALLOWED",
                                                   "message": "This workspace operation is not allowed",
-                                                  "path": "/api/workspaces/{workspaceId}/users/me",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/users/me",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -1643,7 +1643,7 @@ public interface WorkspaceControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_NOT_FOUND",
                                                   "message": "Workspace not found",
-                                                  "path": "/api/workspaces/{workspaceId}/users/me",
+                                                  "path": "/api/v1/workspaces/{workspaceId}/users/me",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }

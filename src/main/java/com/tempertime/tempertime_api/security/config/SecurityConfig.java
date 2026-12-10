@@ -5,6 +5,7 @@ import com.tempertime.tempertime_api.security.jwt.CustomAuthenticationEntryPoint
 import com.tempertime.tempertime_api.security.jwt.JwtAuthenticationFilter;
 import com.tempertime.tempertime_api.users.domain.UserRole;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -44,7 +45,9 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http,
+                                                   @Value("${application.api.base-path}") String apiBasePath)
+            throws Exception {
 
         http
                 .cors(Customizer.withDefaults())
@@ -54,15 +57,15 @@ public class SecurityConfig {
                         .accessDeniedHandler(customAccessDeniedHandler)
                 )
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers(apiBasePath + "/auth/**").permitAll()
                         .requestMatchers(
                                 "/swagger-ui/**",
                                 "/swagger-ui.html",
                                 "/v3/api-docs/**",
                                 "/v3/api-docs.yaml"
                         ).permitAll()
-                        .requestMatchers("/api/users/**").hasRole(UserRole.USER.name())
-                        .requestMatchers("/api/workspaces/**").hasRole(UserRole.USER.name())
+                        .requestMatchers(apiBasePath + "/users/**").hasRole(UserRole.USER.name())
+                        .requestMatchers(apiBasePath + "/workspaces/**").hasRole(UserRole.USER.name())
                         .anyRequest().authenticated()
                 )
                 // Stateless API: authentication handled via JWT

@@ -50,7 +50,7 @@ public interface UserEventControllerDocs {
                                                 {
                                                   "code": "INVALID_EVENT_PERIOD",
                                                   "message": "Event period must be DAY, WEEK, MONTH or ALL",
-                                                  "path": "/api/users/me/events",
+                                                  "path": "/api/v1/users/me/events",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -62,7 +62,7 @@ public interface UserEventControllerDocs {
                                                 {
                                                   "code": "INVALID_TIME_ZONE",
                                                   "message": "Invalid time zone. Use a valid IANA time zone",
-                                                  "path": "/api/users/me/events",
+                                                  "path": "/api/v1/users/me/events",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -83,7 +83,7 @@ public interface UserEventControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_INVALID",
                                                   "message": "The access token is invalid",
-                                                  "path": "/api/users/me/events",
+                                                  "path": "/api/v1/users/me/events",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -95,7 +95,7 @@ public interface UserEventControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_EXPIRED",
                                                   "message": "The access token has expired",
-                                                  "path": "/api/users/me/events",
+                                                  "path": "/api/v1/users/me/events",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }

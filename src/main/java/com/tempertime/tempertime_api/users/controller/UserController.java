@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.*;
  * REST controller for managing authenticated user profiles.
  */
 @RestController
-@RequestMapping("/api/users")
+@RequestMapping("/users")
 @RequiredArgsConstructor
 public class UserController implements UserControllerDocs {
 

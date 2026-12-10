@@ -24,7 +24,7 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 
 @RestController
-@RequestMapping("/api/workspaces/{workspaceId}/events")
+@RequestMapping("/workspaces/{workspaceId}/events")
 @RequiredArgsConstructor
 public class EventController implements EventControllerDocs {
 

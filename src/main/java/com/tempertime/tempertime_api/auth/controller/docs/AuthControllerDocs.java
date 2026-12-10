@@ -47,7 +47,7 @@ public interface AuthControllerDocs {
                                                 {
                                                   "code": "VALIDATION_ERROR",
                                                   "message": "Validation failed for the request",
-                                                  "path": "/api/auth/register",
+                                                  "path": "/api/v1/auth/register",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": [
                                                     {
@@ -72,7 +72,7 @@ public interface AuthControllerDocs {
                                                 {
                                                   "code": "INVALID_PASSWORD_FORMAT",
                                                   "message": "The password must be at least 8 characters long, include at least one uppercase letter, one lowercase letter, one number, and must not contain whitespace characters",
-                                                  "path": "/api/auth/register",
+                                                  "path": "/api/v1/auth/register",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -93,7 +93,7 @@ public interface AuthControllerDocs {
                                                 {
                                                   "code": "EMAIL_ALREADY_EXISTS",
                                                   "message": "This email is already registered",
-                                                  "path": "/api/auth/register",
+                                                  "path": "/api/v1/auth/register",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -128,7 +128,7 @@ public interface AuthControllerDocs {
                                                 {
                                                   "code": "VALIDATION_ERROR",
                                                   "message": "Validation failed for the request",
-                                                  "path": "/api/auth/login",
+                                                  "path": "/api/v1/auth/login",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": [
                                                     {
@@ -158,7 +158,7 @@ public interface AuthControllerDocs {
                                                 {
                                                   "code": "BAD_CREDENTIALS",
                                                   "message": "Invalid email or password",
-                                                  "path": "/api/auth/login",
+                                                  "path": "/api/v1/auth/login",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -193,7 +193,7 @@ public interface AuthControllerDocs {
                                                 {
                                                   "code": "VALIDATION_ERROR",
                                                   "message": "Validation failed for the request",
-                                                  "path": "/api/auth/refresh",
+                                                  "path": "/api/v1/auth/refresh",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": [
                                                     {
@@ -219,7 +219,7 @@ public interface AuthControllerDocs {
                                                 {
                                                   "code": "REFRESH_TOKEN_NOT_FOUND",
                                                   "message": "Refresh token not found",
-                                                  "path": "/api/auth/refresh",
+                                                  "path": "/api/v1/auth/refresh",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -231,7 +231,7 @@ public interface AuthControllerDocs {
                                                 {
                                                   "code": "REFRESH_TOKEN_EXPIRED",
                                                   "message": "The refresh token has expired",
-                                                  "path": "/api/auth/refresh",
+                                                  "path": "/api/v1/auth/refresh",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -252,7 +252,7 @@ public interface AuthControllerDocs {
                                                 {
                                                   "code": "REFRESH_TOKEN_REVOKED",
                                                   "message": "Refresh token has been revoked",
-                                                  "path": "/api/auth/refresh",
+                                                  "path": "/api/v1/auth/refresh",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -287,7 +287,7 @@ public interface AuthControllerDocs {
                                                 {
                                                   "code": "VALIDATION_ERROR",
                                                   "message": "Validation failed for the request",
-                                                  "path": "/api/auth/logout",
+                                                  "path": "/api/v1/auth/logout",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": [
                                                     {
@@ -313,7 +313,7 @@ public interface AuthControllerDocs {
                                                 {
                                                   "code": "REFRESH_TOKEN_NOT_FOUND",
                                                   "message": "Refresh token not found",
-                                                  "path": "/api/auth/logout",
+                                                  "path": "/api/v1/auth/logout",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -325,7 +325,7 @@ public interface AuthControllerDocs {
                                                 {
                                                   "code": "REFRESH_TOKEN_EXPIRED",
                                                   "message": "The refresh token has expired",
-                                                  "path": "/api/auth/logout",
+                                                  "path": "/api/v1/auth/logout",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -346,7 +346,7 @@ public interface AuthControllerDocs {
                                                 {
                                                   "code": "REFRESH_TOKEN_REVOKED",
                                                   "message": "Refresh token has been revoked",
-                                                  "path": "/api/auth/logout",
+                                                  "path": "/api/v1/auth/logout",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }

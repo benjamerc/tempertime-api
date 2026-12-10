@@ -23,6 +23,9 @@ spring:
     enabled: true
 
 application:
+  api:
+    base-path: /api/v1
+
   cors:
     allowed-origins: ${ALLOWED_ORIGINS}
 

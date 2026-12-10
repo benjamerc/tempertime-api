@@ -46,7 +46,7 @@ public interface UserControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_INVALID",
                                                   "message": "The access token is invalid",
-                                                  "path": "/api/users/me",
+                                                  "path": "/api/v1/users/me",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -58,7 +58,7 @@ public interface UserControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_EXPIRED",
                                                   "message": "The access token has expired",
-                                                  "path": "/api/users/me",
+                                                  "path": "/api/v1/users/me",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -94,7 +94,7 @@ public interface UserControllerDocs {
                                                 {
                                                   "code": "VALIDATION_ERROR",
                                                   "message": "Validation failed for the request",
-                                                  "path": "/api/users/me",
+                                                  "path": "/api/v1/users/me",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": [
                                                     {
@@ -124,7 +124,7 @@ public interface UserControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_INVALID",
                                                   "message": "The access token is invalid",
-                                                  "path": "/api/users/me",
+                                                  "path": "/api/v1/users/me",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -136,7 +136,7 @@ public interface UserControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_EXPIRED",
                                                   "message": "The access token has expired",
-                                                  "path": "/api/users/me",
+                                                  "path": "/api/v1/users/me",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -169,7 +169,7 @@ public interface UserControllerDocs {
                                                 {
                                                   "code": "VALIDATION_ERROR",
                                                   "message": "Validation failed for the request",
-                                                  "path": "/api/users/me/password",
+                                                  "path": "/api/v1/users/me/password",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": [
                                                     {
@@ -186,7 +186,7 @@ public interface UserControllerDocs {
                                                 {
                                                   "code": "INVALID_PASSWORD_FORMAT",
                                                   "message": "The password must be at least 8 characters long, include at least one uppercase letter, one lowercase letter, one number, and must not contain whitespace characters",
-                                                  "path": "/api/users/me/password",
+                                                  "path": "/api/v1/users/me/password",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -207,7 +207,7 @@ public interface UserControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_INVALID",
                                                   "message": "The access token is invalid",
-                                                  "path": "/api/users/me/password",
+                                                  "path": "/api/v1/users/me/password",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -219,7 +219,7 @@ public interface UserControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_EXPIRED",
                                                   "message": "The access token has expired",
-                                                  "path": "/api/users/me/password",
+                                                  "path": "/api/v1/users/me/password",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -240,7 +240,7 @@ public interface UserControllerDocs {
                                                 {
                                                   "code": "INVALID_PASSWORD",
                                                   "message": "The current password provided is incorrect",
-                                                  "path": "/api/users/me/password",
+                                                  "path": "/api/v1/users/me/password",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -273,7 +273,7 @@ public interface UserControllerDocs {
                                                 {
                                                   "code": "VALIDATION_ERROR",
                                                   "message": "Validation failed for the request",
-                                                  "path": "/api/users/me",
+                                                  "path": "/api/v1/users/me",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": [
                                                     {
@@ -299,7 +299,7 @@ public interface UserControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_INVALID",
                                                   "message": "The access token is invalid",
-                                                  "path": "/api/users/me",
+                                                  "path": "/api/v1/users/me",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -311,7 +311,7 @@ public interface UserControllerDocs {
                                                 {
                                                   "code": "ACCESS_TOKEN_EXPIRED",
                                                   "message": "The access token has expired",
-                                                  "path": "/api/users/me",
+                                                  "path": "/api/v1/users/me",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -332,7 +332,7 @@ public interface UserControllerDocs {
                                                 {
                                                   "code": "INVALID_PASSWORD",
                                                   "message": "The current password provided is incorrect",
-                                                  "path": "/api/users/me",
+                                                  "path": "/api/v1/users/me",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
@@ -353,7 +353,7 @@ public interface UserControllerDocs {
                                                 {
                                                   "code": "WORKSPACE_OWNER_RESTRICTION",
                                                   "message": "Account deletion is restricted while owning one or more workspaces",
-                                                  "path": "/api/users/me",
+                                                  "path": "/api/v1/users/me",
                                                   "timestamp": "2026-02-08T08:15:30.339652Z",
                                                   "details": []
                                                 }
