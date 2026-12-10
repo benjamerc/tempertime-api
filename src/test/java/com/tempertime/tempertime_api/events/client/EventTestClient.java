@@ -39,7 +39,7 @@ public class EventTestClient {
                 );
 
         return restTemplate.exchange(
-                "/api/workspaces/" + workspaceId + "/events",
+                "/api/v1/workspaces/" + workspaceId + "/events",
                 HttpMethod.POST,
                 new HttpEntity<>(body, support.bearerHeaders(token)),
                 EventCreateResponse.class

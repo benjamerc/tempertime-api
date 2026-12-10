@@ -69,7 +69,7 @@ public class AuthControllerTest {
 
             when(authService.register(any())).thenReturn(response);
 
-            mockMvc.perform(post("/api/auth/register")
+            mockMvc.perform(post("/api/v1/auth/register")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isCreated())
@@ -85,7 +85,7 @@ public class AuthControllerTest {
                     null, "John", "Doe", "Password123"
             );
 
-            mockMvc.perform(post("/api/auth/register")
+            mockMvc.perform(post("/api/v1/auth/register")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isBadRequest())
@@ -101,7 +101,7 @@ public class AuthControllerTest {
                     "notanemail", "John", "Doe", "Password123"
             );
 
-            mockMvc.perform(post("/api/auth/register")
+            mockMvc.perform(post("/api/v1/auth/register")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isBadRequest())
@@ -117,7 +117,7 @@ public class AuthControllerTest {
                     "john.doe@example.com", "J", "Doe", "Password123"
             );
 
-            mockMvc.perform(post("/api/auth/register")
+            mockMvc.perform(post("/api/v1/auth/register")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isBadRequest())
@@ -133,7 +133,7 @@ public class AuthControllerTest {
                     "john.doe@example.com", "John", "D", "Password123"
             );
 
-            mockMvc.perform(post("/api/auth/register")
+            mockMvc.perform(post("/api/v1/auth/register")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isBadRequest())
@@ -149,7 +149,7 @@ public class AuthControllerTest {
                     "john.doe@example.com", "John", "Doe", "Pass1"
             );
 
-            mockMvc.perform(post("/api/auth/register")
+            mockMvc.perform(post("/api/v1/auth/register")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isBadRequest())
@@ -168,7 +168,7 @@ public class AuthControllerTest {
             doThrow(new InvalidPasswordFormatException())
                     .when(authService).register(any());
 
-            mockMvc.perform(post("/api/auth/register")
+            mockMvc.perform(post("/api/v1/auth/register")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isBadRequest())
@@ -187,7 +187,7 @@ public class AuthControllerTest {
             doThrow(new EmailAlreadyExistsException())
                     .when(authService).register(any());
 
-            mockMvc.perform(post("/api/auth/register")
+            mockMvc.perform(post("/api/v1/auth/register")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isConflict())
@@ -211,7 +211,7 @@ public class AuthControllerTest {
 
             when(authService.login(any())).thenReturn(response);
 
-            mockMvc.perform(post("/api/auth/login")
+            mockMvc.perform(post("/api/v1/auth/login")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isOk())
@@ -226,7 +226,7 @@ public class AuthControllerTest {
 
             AuthLoginRequest request = new AuthLoginRequest(null, "Password123");
 
-            mockMvc.perform(post("/api/auth/login")
+            mockMvc.perform(post("/api/v1/auth/login")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isBadRequest())
@@ -240,7 +240,7 @@ public class AuthControllerTest {
 
             AuthLoginRequest request = new AuthLoginRequest("john.doe@example.com", null);
 
-            mockMvc.perform(post("/api/auth/login")
+            mockMvc.perform(post("/api/v1/auth/login")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isBadRequest())
@@ -259,7 +259,7 @@ public class AuthControllerTest {
             doThrow(new BadCredentialsException("Bad credentials"))
                     .when(authService).login(any());
 
-            mockMvc.perform(post("/api/auth/login")
+            mockMvc.perform(post("/api/v1/auth/login")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isUnauthorized())
@@ -271,10 +271,10 @@ public class AuthControllerTest {
         @Test
         void shouldReturn405_whenHttpMethodIsNotSupported() throws Exception {
 
-            mockMvc.perform(get("/api/auth/login"))
+            mockMvc.perform(get("/api/v1/auth/login"))
                     .andExpect(status().isMethodNotAllowed())
                     .andExpect(jsonPath("$.code").value(ErrorCode.METHOD_NOT_ALLOWED.name()))
-                    .andExpect(jsonPath("$.path").value("/api/auth/login"));
+                    .andExpect(jsonPath("$.path").value("/api/v1/auth/login"));
 
             verify(authService, never()).login(any());
         }
@@ -282,7 +282,7 @@ public class AuthControllerTest {
         @Test
         void shouldReturn415_whenContentTypeIsNotSupported() throws Exception {
 
-            mockMvc.perform(post("/api/auth/login")
+            mockMvc.perform(post("/api/v1/auth/login")
                             .contentType(MediaType.APPLICATION_XML)
                             .content("<login/>"))
                     .andExpect(status().isUnsupportedMediaType())
@@ -298,10 +298,10 @@ public class AuthControllerTest {
         @Test
         void shouldReturn404_whenRouteDoesNotExist() throws Exception {
 
-            mockMvc.perform(get("/api/auth/unknown"))
+            mockMvc.perform(get("/api/v1/auth/unknown"))
                     .andExpect(status().isNotFound())
                     .andExpect(jsonPath("$.code").value(ErrorCode.RESOURCE_NOT_FOUND.name()))
-                    .andExpect(jsonPath("$.path").value("/api/auth/unknown"));
+                    .andExpect(jsonPath("$.path").value("/api/v1/auth/unknown"));
         }
     }
 
@@ -316,7 +316,7 @@ public class AuthControllerTest {
 
             when(authService.refresh(any())).thenReturn(response);
 
-            mockMvc.perform(post("/api/auth/refresh")
+            mockMvc.perform(post("/api/v1/auth/refresh")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isOk())
@@ -331,7 +331,7 @@ public class AuthControllerTest {
 
             AuthRefreshTokenRequest request = new AuthRefreshTokenRequest(null);
 
-            mockMvc.perform(post("/api/auth/refresh")
+            mockMvc.perform(post("/api/v1/auth/refresh")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isBadRequest())
@@ -348,7 +348,7 @@ public class AuthControllerTest {
             doThrow(new RefreshTokenNotFoundException())
                     .when(authService).refresh(any());
 
-            mockMvc.perform(post("/api/auth/refresh")
+            mockMvc.perform(post("/api/v1/auth/refresh")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isUnauthorized())
@@ -365,7 +365,7 @@ public class AuthControllerTest {
             doThrow(new RefreshTokenExpiredException())
                     .when(authService).refresh(any());
 
-            mockMvc.perform(post("/api/auth/refresh")
+            mockMvc.perform(post("/api/v1/auth/refresh")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isUnauthorized())
@@ -382,7 +382,7 @@ public class AuthControllerTest {
             doThrow(new RefreshTokenRevokedException())
                     .when(authService).refresh(any());
 
-            mockMvc.perform(post("/api/auth/refresh")
+            mockMvc.perform(post("/api/v1/auth/refresh")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isForbidden())
@@ -402,7 +402,7 @@ public class AuthControllerTest {
 
             doNothing().when(authService).logout(any());
 
-            mockMvc.perform(post("/api/auth/logout")
+            mockMvc.perform(post("/api/v1/auth/logout")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isNoContent());
@@ -415,7 +415,7 @@ public class AuthControllerTest {
 
             AuthRefreshTokenRequest request = new AuthRefreshTokenRequest(null);
 
-            mockMvc.perform(post("/api/auth/logout")
+            mockMvc.perform(post("/api/v1/auth/logout")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isBadRequest())
@@ -432,7 +432,7 @@ public class AuthControllerTest {
             doThrow(new RefreshTokenNotFoundException())
                     .when(authService).logout(any());
 
-            mockMvc.perform(post("/api/auth/logout")
+            mockMvc.perform(post("/api/v1/auth/logout")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isUnauthorized())
@@ -449,7 +449,7 @@ public class AuthControllerTest {
             doThrow(new RefreshTokenExpiredException())
                     .when(authService).logout(any());
 
-            mockMvc.perform(post("/api/auth/logout")
+            mockMvc.perform(post("/api/v1/auth/logout")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isUnauthorized())
@@ -466,7 +466,7 @@ public class AuthControllerTest {
             doThrow(new RefreshTokenRevokedException())
                     .when(authService).logout(any());
 
-            mockMvc.perform(post("/api/auth/logout")
+            mockMvc.perform(post("/api/v1/auth/logout")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isForbidden())

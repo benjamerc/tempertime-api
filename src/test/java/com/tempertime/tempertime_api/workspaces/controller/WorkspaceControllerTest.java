@@ -80,7 +80,7 @@ public class WorkspaceControllerTest {
             when(currentUserProvider.getUserId()).thenReturn(userId);
             when(workspaceService.createWorkspace(any(), eq(userId))).thenReturn(response);
 
-            mockMvc.perform(post("/api/workspaces")
+            mockMvc.perform(post("/api/v1/workspaces")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isCreated())
@@ -107,7 +107,7 @@ public class WorkspaceControllerTest {
             when(currentUserProvider.getUserId()).thenReturn(userId);
             when(workspaceService.createWorkspace(any(), eq(userId))).thenReturn(response);
 
-            mockMvc.perform(post("/api/workspaces")
+            mockMvc.perform(post("/api/v1/workspaces")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isCreated())
@@ -126,7 +126,7 @@ public class WorkspaceControllerTest {
             WorkspaceCreateRequest request =
                     new WorkspaceCreateRequest(null, WorkspaceTestDataProvider.COLOR);
 
-            mockMvc.perform(post("/api/workspaces")
+            mockMvc.perform(post("/api/v1/workspaces")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isBadRequest())
@@ -143,7 +143,7 @@ public class WorkspaceControllerTest {
             WorkspaceCreateRequest request =
                     new WorkspaceCreateRequest("A", WorkspaceTestDataProvider.COLOR);
 
-            mockMvc.perform(post("/api/workspaces")
+            mockMvc.perform(post("/api/v1/workspaces")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isBadRequest())
@@ -166,7 +166,7 @@ public class WorkspaceControllerTest {
             doThrow(new InvalidColorFormatException())
                     .when(workspaceService).createWorkspace(any(), eq(userId));
 
-            mockMvc.perform(post("/api/workspaces")
+            mockMvc.perform(post("/api/v1/workspaces")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isBadRequest())
@@ -198,7 +198,7 @@ public class WorkspaceControllerTest {
             when(workspaceService.getUserWorkspaces(eq(userId), any(), any(), any()))
                     .thenReturn(pageResponse);
 
-            mockMvc.perform(get("/api/workspaces"))
+            mockMvc.perform(get("/api/v1/workspaces"))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.content").isArray())
                     .andExpect(jsonPath("$.content[0].id").value(workspace.getId()))
@@ -227,7 +227,7 @@ public class WorkspaceControllerTest {
             when(workspaceService.getUserWorkspaces(eq(userId), any(), any(), any()))
                     .thenReturn(pageResponse);
 
-            mockMvc.perform(get("/api/workspaces"))
+            mockMvc.perform(get("/api/v1/workspaces"))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.content").isArray())
                     .andExpect(jsonPath("$.content").isEmpty())
@@ -251,7 +251,7 @@ public class WorkspaceControllerTest {
             when(workspaceService.getUserWorkspaces(eq(userId), eq(WorkspaceRole.OWNER), any(), any()))
                     .thenReturn(pageResponse);
 
-            mockMvc.perform(get("/api/workspaces")
+            mockMvc.perform(get("/api/v1/workspaces")
                             .param("role", "OWNER"))
                     .andExpect(status().isOk());
 
@@ -272,7 +272,7 @@ public class WorkspaceControllerTest {
             when(workspaceService.getUserWorkspaces(eq(userId), any(), eq(true), any()))
                     .thenReturn(pageResponse);
 
-            mockMvc.perform(get("/api/workspaces")
+            mockMvc.perform(get("/api/v1/workspaces")
                             .param("archived", "true"))
                     .andExpect(status().isOk());
 
@@ -297,7 +297,7 @@ public class WorkspaceControllerTest {
             when(currentUserProvider.getUserId()).thenReturn(userId);
             when(workspaceService.getWorkspaceById(workspaceId, userId)).thenReturn(response);
 
-            mockMvc.perform(get("/api/workspaces/{workspaceId}", workspaceId))
+            mockMvc.perform(get("/api/v1/workspaces/{workspaceId}", workspaceId))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.id").value(workspaceId))
                     .andExpect(jsonPath("$.name").value(response.name()))
@@ -321,7 +321,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceAccessDeniedException())
                     .when(workspaceService).getWorkspaceById(workspaceId, userId);
 
-            mockMvc.perform(get("/api/workspaces/{workspaceId}", workspaceId))
+            mockMvc.perform(get("/api/v1/workspaces/{workspaceId}", workspaceId))
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_ACCESS_DENIED.name()));
 
@@ -340,7 +340,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceNotFoundException())
                     .when(workspaceService).getWorkspaceById(workspaceId, userId);
 
-            mockMvc.perform(get("/api/workspaces/{workspaceId}", workspaceId))
+            mockMvc.perform(get("/api/v1/workspaces/{workspaceId}", workspaceId))
                     .andExpect(status().isNotFound())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_NOT_FOUND.name()));
 
@@ -368,7 +368,7 @@ public class WorkspaceControllerTest {
             when(currentUserProvider.getUserId()).thenReturn(userId);
             when(workspaceService.updateWorkspace(eq(workspaceId), eq(userId), any())).thenReturn(response);
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}", workspaceId)
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}", workspaceId)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isOk())
@@ -389,7 +389,7 @@ public class WorkspaceControllerTest {
             WorkspaceUpdateRequest request =
                     new WorkspaceUpdateRequest("A", WorkspaceTestDataProvider.COLOR);
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}", 1L)
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}", 1L)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isBadRequest())
@@ -413,7 +413,7 @@ public class WorkspaceControllerTest {
             doThrow(new InvalidColorFormatException())
                     .when(workspaceService).updateWorkspace(eq(workspaceId), eq(userId), any());
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}", workspaceId)
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}", workspaceId)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isBadRequest())
@@ -437,7 +437,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceAccessDeniedException())
                     .when(workspaceService).updateWorkspace(eq(workspaceId), eq(userId), any());
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}", workspaceId)
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}", workspaceId)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isForbidden())
@@ -461,7 +461,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceRoleDeniedException())
                     .when(workspaceService).updateWorkspace(eq(workspaceId), eq(userId), any());
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}", workspaceId)
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}", workspaceId)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isForbidden())
@@ -485,7 +485,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceNotFoundException())
                     .when(workspaceService).updateWorkspace(eq(workspaceId), eq(userId), any());
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}", workspaceId)
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}", workspaceId)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isNotFound())
@@ -508,7 +508,7 @@ public class WorkspaceControllerTest {
 
             when(currentUserProvider.getUserId()).thenReturn(userId);
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}/archive", workspaceId))
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}/archive", workspaceId))
                     .andExpect(status().isNoContent());
 
             verify(currentUserProvider).getUserId();
@@ -526,7 +526,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceAccessDeniedException())
                     .when(workspaceService).archiveWorkspace(workspaceId, userId);
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}/archive", workspaceId))
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}/archive", workspaceId))
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_ACCESS_DENIED.name()));
 
@@ -545,7 +545,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceRoleDeniedException())
                     .when(workspaceService).archiveWorkspace(workspaceId, userId);
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}/archive", workspaceId))
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}/archive", workspaceId))
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_ROLE_DENIED.name()));
 
@@ -564,7 +564,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceNotFoundException())
                     .when(workspaceService).archiveWorkspace(workspaceId, userId);
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}/archive", workspaceId))
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}/archive", workspaceId))
                     .andExpect(status().isNotFound())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_NOT_FOUND.name()));
 
@@ -585,7 +585,7 @@ public class WorkspaceControllerTest {
 
             when(currentUserProvider.getUserId()).thenReturn(userId);
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}/unarchive", workspaceId))
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}/unarchive", workspaceId))
                     .andExpect(status().isNoContent());
 
             verify(currentUserProvider).getUserId();
@@ -603,7 +603,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceAccessDeniedException())
                     .when(workspaceService).unarchiveWorkspace(workspaceId, userId);
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}/unarchive", workspaceId))
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}/unarchive", workspaceId))
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_ACCESS_DENIED.name()));
 
@@ -622,7 +622,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceRoleDeniedException())
                     .when(workspaceService).unarchiveWorkspace(workspaceId, userId);
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}/unarchive", workspaceId))
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}/unarchive", workspaceId))
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_ROLE_DENIED.name()));
 
@@ -641,7 +641,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceNotFoundException())
                     .when(workspaceService).unarchiveWorkspace(workspaceId, userId);
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}/unarchive", workspaceId))
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}/unarchive", workspaceId))
                     .andExpect(status().isNotFound())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_NOT_FOUND.name()));
 
@@ -662,7 +662,7 @@ public class WorkspaceControllerTest {
 
             when(currentUserProvider.getUserId()).thenReturn(userId);
 
-            mockMvc.perform(delete("/api/workspaces/{workspaceId}", workspaceId))
+            mockMvc.perform(delete("/api/v1/workspaces/{workspaceId}", workspaceId))
                     .andExpect(status().isNoContent());
 
             verify(currentUserProvider).getUserId();
@@ -680,7 +680,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceNotArchivedException())
                     .when(workspaceService).deleteWorkspace(workspaceId, userId);
 
-            mockMvc.perform(delete("/api/workspaces/{workspaceId}", workspaceId))
+            mockMvc.perform(delete("/api/v1/workspaces/{workspaceId}", workspaceId))
                     .andExpect(status().isConflict())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_NOT_ARCHIVED.name()));
 
@@ -699,7 +699,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceAccessDeniedException())
                     .when(workspaceService).deleteWorkspace(workspaceId, userId);
 
-            mockMvc.perform(delete("/api/workspaces/{workspaceId}", workspaceId))
+            mockMvc.perform(delete("/api/v1/workspaces/{workspaceId}", workspaceId))
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_ACCESS_DENIED.name()));
 
@@ -718,7 +718,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceRoleDeniedException())
                     .when(workspaceService).deleteWorkspace(workspaceId, userId);
 
-            mockMvc.perform(delete("/api/workspaces/{workspaceId}", workspaceId))
+            mockMvc.perform(delete("/api/v1/workspaces/{workspaceId}", workspaceId))
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_ROLE_DENIED.name()));
 
@@ -737,7 +737,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceNotFoundException())
                     .when(workspaceService).deleteWorkspace(workspaceId, userId);
 
-            mockMvc.perform(delete("/api/workspaces/{workspaceId}", workspaceId))
+            mockMvc.perform(delete("/api/v1/workspaces/{workspaceId}", workspaceId))
                     .andExpect(status().isNotFound())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_NOT_FOUND.name()));
 
@@ -764,7 +764,7 @@ public class WorkspaceControllerTest {
             when(currentUserProvider.getUserId()).thenReturn(userId);
             when(workspaceService.getInviteCode(workspaceId, userId)).thenReturn(response);
 
-            mockMvc.perform(get("/api/workspaces/{workspaceId}/invite-code", workspaceId))
+            mockMvc.perform(get("/api/v1/workspaces/{workspaceId}/invite-code", workspaceId))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.inviteCode").value(response.inviteCode()))
                     .andExpect(jsonPath("$.inviteEnabled").value(response.inviteEnabled()))
@@ -785,7 +785,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceAccessDeniedException())
                     .when(workspaceService).getInviteCode(workspaceId, userId);
 
-            mockMvc.perform(get("/api/workspaces/{workspaceId}/invite-code", workspaceId))
+            mockMvc.perform(get("/api/v1/workspaces/{workspaceId}/invite-code", workspaceId))
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_ACCESS_DENIED.name()));
 
@@ -804,7 +804,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceRoleDeniedException())
                     .when(workspaceService).getInviteCode(workspaceId, userId);
 
-            mockMvc.perform(get("/api/workspaces/{workspaceId}/invite-code", workspaceId))
+            mockMvc.perform(get("/api/v1/workspaces/{workspaceId}/invite-code", workspaceId))
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_ROLE_DENIED.name()));
 
@@ -823,7 +823,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceNotFoundException())
                     .when(workspaceService).getInviteCode(workspaceId, userId);
 
-            mockMvc.perform(get("/api/workspaces/{workspaceId}/invite-code", workspaceId))
+            mockMvc.perform(get("/api/v1/workspaces/{workspaceId}/invite-code", workspaceId))
                     .andExpect(status().isNotFound())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_NOT_FOUND.name()));
 
@@ -842,7 +842,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceInviteCodeNotFoundException())
                     .when(workspaceService).getInviteCode(workspaceId, userId);
 
-            mockMvc.perform(get("/api/workspaces/{workspaceId}/invite-code", workspaceId))
+            mockMvc.perform(get("/api/v1/workspaces/{workspaceId}/invite-code", workspaceId))
                     .andExpect(status().isNotFound())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_INVITE_CODE_NOT_FOUND.name()));
 
@@ -866,7 +866,7 @@ public class WorkspaceControllerTest {
             when(currentUserProvider.getUserId()).thenReturn(userId);
             when(workspaceService.activateInviteCode(workspaceId, userId)).thenReturn(response);
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}/invite-code/enable", workspaceId))
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}/invite-code/enable", workspaceId))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.inviteEnabled").value(true));
 
@@ -885,7 +885,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceAccessDeniedException())
                     .when(workspaceService).activateInviteCode(workspaceId, userId);
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}/invite-code/enable", workspaceId))
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}/invite-code/enable", workspaceId))
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_ACCESS_DENIED.name()));
 
@@ -904,7 +904,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceRoleDeniedException())
                     .when(workspaceService).activateInviteCode(workspaceId, userId);
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}/invite-code/enable", workspaceId))
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}/invite-code/enable", workspaceId))
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_ROLE_DENIED.name()));
 
@@ -923,7 +923,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceNotFoundException())
                     .when(workspaceService).activateInviteCode(workspaceId, userId);
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}/invite-code/enable", workspaceId))
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}/invite-code/enable", workspaceId))
                     .andExpect(status().isNotFound())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_NOT_FOUND.name()));
 
@@ -942,7 +942,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceInviteCodeNotFoundException())
                     .when(workspaceService).activateInviteCode(workspaceId, userId);
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}/invite-code/enable", workspaceId))
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}/invite-code/enable", workspaceId))
                     .andExpect(status().isNotFound())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_INVITE_CODE_NOT_FOUND.name()));
 
@@ -966,7 +966,7 @@ public class WorkspaceControllerTest {
             when(currentUserProvider.getUserId()).thenReturn(userId);
             when(workspaceService.deactivateInviteCode(workspaceId, userId)).thenReturn(response);
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}/invite-code/disable", workspaceId))
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}/invite-code/disable", workspaceId))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.inviteEnabled").value(false));
 
@@ -985,7 +985,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceAccessDeniedException())
                     .when(workspaceService).deactivateInviteCode(workspaceId, userId);
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}/invite-code/disable", workspaceId))
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}/invite-code/disable", workspaceId))
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_ACCESS_DENIED.name()));
 
@@ -1004,7 +1004,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceRoleDeniedException())
                     .when(workspaceService).deactivateInviteCode(workspaceId, userId);
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}/invite-code/disable", workspaceId))
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}/invite-code/disable", workspaceId))
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_ROLE_DENIED.name()));
 
@@ -1023,7 +1023,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceNotFoundException())
                     .when(workspaceService).deactivateInviteCode(workspaceId, userId);
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}/invite-code/disable", workspaceId))
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}/invite-code/disable", workspaceId))
                     .andExpect(status().isNotFound())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_NOT_FOUND.name()));
 
@@ -1042,7 +1042,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceInviteCodeNotFoundException())
                     .when(workspaceService).deactivateInviteCode(workspaceId, userId);
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}/invite-code/disable", workspaceId))
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}/invite-code/disable", workspaceId))
                     .andExpect(status().isNotFound())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_INVITE_CODE_NOT_FOUND.name()));
 
@@ -1069,7 +1069,7 @@ public class WorkspaceControllerTest {
             when(currentUserProvider.getUserId()).thenReturn(userId);
             when(workspaceService.regenerateInviteCode(workspaceId, userId)).thenReturn(response);
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}/invite-code/regenerate", workspaceId))
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}/invite-code/regenerate", workspaceId))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.inviteCode").value(response.inviteCode()))
                     .andExpect(jsonPath("$.inviteEnabled").value(response.inviteEnabled()))
@@ -1090,7 +1090,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceAccessDeniedException())
                     .when(workspaceService).regenerateInviteCode(workspaceId, userId);
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}/invite-code/regenerate", workspaceId))
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}/invite-code/regenerate", workspaceId))
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_ACCESS_DENIED.name()));
 
@@ -1109,7 +1109,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceRoleDeniedException())
                     .when(workspaceService).regenerateInviteCode(workspaceId, userId);
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}/invite-code/regenerate", workspaceId))
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}/invite-code/regenerate", workspaceId))
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_ROLE_DENIED.name()));
 
@@ -1128,7 +1128,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceNotFoundException())
                     .when(workspaceService).regenerateInviteCode(workspaceId, userId);
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}/invite-code/regenerate", workspaceId))
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}/invite-code/regenerate", workspaceId))
                     .andExpect(status().isNotFound())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_NOT_FOUND.name()));
 
@@ -1147,7 +1147,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceInviteCodeNotFoundException())
                     .when(workspaceService).regenerateInviteCode(workspaceId, userId);
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}/invite-code/regenerate", workspaceId))
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}/invite-code/regenerate", workspaceId))
                     .andExpect(status().isNotFound())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_INVITE_CODE_NOT_FOUND.name()));
 
@@ -1176,7 +1176,7 @@ public class WorkspaceControllerTest {
             when(currentUserProvider.getUserId()).thenReturn(userId);
             when(workspaceService.joinWorkspace(request.inviteCode(), userId)).thenReturn(response);
 
-            mockMvc.perform(post("/api/workspaces/join")
+            mockMvc.perform(post("/api/v1/workspaces/join")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isCreated())
@@ -1194,7 +1194,7 @@ public class WorkspaceControllerTest {
 
             WorkspaceJoinRequest request = new WorkspaceJoinRequest(null);
 
-            mockMvc.perform(post("/api/workspaces/join")
+            mockMvc.perform(post("/api/v1/workspaces/join")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isBadRequest())
@@ -1210,7 +1210,7 @@ public class WorkspaceControllerTest {
 
             WorkspaceJoinRequest request = new WorkspaceJoinRequest("SHORT");
 
-            mockMvc.perform(post("/api/workspaces/join")
+            mockMvc.perform(post("/api/v1/workspaces/join")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isBadRequest())
@@ -1233,7 +1233,7 @@ public class WorkspaceControllerTest {
             doThrow(new InvalidWorkspaceInviteCodeException())
                     .when(workspaceService).joinWorkspace(request.inviteCode(), userId);
 
-            mockMvc.perform(post("/api/workspaces/join")
+            mockMvc.perform(post("/api/v1/workspaces/join")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isBadRequest())
@@ -1256,7 +1256,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceInviteCodeDisabledException())
                     .when(workspaceService).joinWorkspace(request.inviteCode(), userId);
 
-            mockMvc.perform(post("/api/workspaces/join")
+            mockMvc.perform(post("/api/v1/workspaces/join")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isConflict())
@@ -1279,7 +1279,7 @@ public class WorkspaceControllerTest {
             doThrow(new UserAlreadyInWorkspaceException())
                     .when(workspaceService).joinWorkspace(request.inviteCode(), userId);
 
-            mockMvc.perform(post("/api/workspaces/join")
+            mockMvc.perform(post("/api/v1/workspaces/join")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isConflict())
@@ -1302,7 +1302,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceCapacityExceededException())
                     .when(workspaceService).joinWorkspace(request.inviteCode(), userId);
 
-            mockMvc.perform(post("/api/workspaces/join")
+            mockMvc.perform(post("/api/v1/workspaces/join")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isConflict())
@@ -1335,7 +1335,7 @@ public class WorkspaceControllerTest {
             when(workspaceService.getWorkspaceUsers(eq(workspaceId), eq(userId), any()))
                     .thenReturn(pageResponse);
 
-            mockMvc.perform(get("/api/workspaces/{workspaceId}/users", workspaceId))
+            mockMvc.perform(get("/api/v1/workspaces/{workspaceId}/users", workspaceId))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.content").isArray())
                     .andExpect(jsonPath("$.content[0].id").value(userId))
@@ -1364,7 +1364,7 @@ public class WorkspaceControllerTest {
             when(workspaceService.getWorkspaceUsers(eq(workspaceId), eq(userId), any()))
                     .thenReturn(pageResponse);
 
-            mockMvc.perform(get("/api/workspaces/{workspaceId}/users", workspaceId))
+            mockMvc.perform(get("/api/v1/workspaces/{workspaceId}/users", workspaceId))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.content").isArray())
                     .andExpect(jsonPath("$.content").isEmpty())
@@ -1385,7 +1385,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceAccessDeniedException())
                     .when(workspaceService).getWorkspaceUsers(eq(workspaceId), eq(userId), any());
 
-            mockMvc.perform(get("/api/workspaces/{workspaceId}/users", workspaceId))
+            mockMvc.perform(get("/api/v1/workspaces/{workspaceId}/users", workspaceId))
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_ACCESS_DENIED.name()));
 
@@ -1404,7 +1404,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceNotFoundException())
                     .when(workspaceService).getWorkspaceUsers(eq(workspaceId), eq(userId), any());
 
-            mockMvc.perform(get("/api/workspaces/{workspaceId}/users", workspaceId))
+            mockMvc.perform(get("/api/v1/workspaces/{workspaceId}/users", workspaceId))
                     .andExpect(status().isNotFound())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_NOT_FOUND.name()));
 
@@ -1426,7 +1426,7 @@ public class WorkspaceControllerTest {
 
             when(currentUserProvider.getUserId()).thenReturn(userId);
 
-            mockMvc.perform(delete("/api/workspaces/{workspaceId}/users/{targetUserId}",
+            mockMvc.perform(delete("/api/v1/workspaces/{workspaceId}/users/{targetUserId}",
                             workspaceId, targetUserId))
                     .andExpect(status().isNoContent());
 
@@ -1446,7 +1446,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceAccessDeniedException())
                     .when(workspaceService).removeWorkspaceUser(workspaceId, targetUserId, userId);
 
-            mockMvc.perform(delete("/api/workspaces/{workspaceId}/users/{targetUserId}",
+            mockMvc.perform(delete("/api/v1/workspaces/{workspaceId}/users/{targetUserId}",
                             workspaceId, targetUserId))
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_ACCESS_DENIED.name()));
@@ -1467,7 +1467,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceRoleDeniedException())
                     .when(workspaceService).removeWorkspaceUser(workspaceId, targetUserId, userId);
 
-            mockMvc.perform(delete("/api/workspaces/{workspaceId}/users/{targetUserId}",
+            mockMvc.perform(delete("/api/v1/workspaces/{workspaceId}/users/{targetUserId}",
                             workspaceId, targetUserId))
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_ROLE_DENIED.name()));
@@ -1488,7 +1488,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceOperationNotAllowedException())
                     .when(workspaceService).removeWorkspaceUser(workspaceId, targetUserId, userId);
 
-            mockMvc.perform(delete("/api/workspaces/{workspaceId}/users/{targetUserId}",
+            mockMvc.perform(delete("/api/v1/workspaces/{workspaceId}/users/{targetUserId}",
                             workspaceId, targetUserId))
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_OPERATION_NOT_ALLOWED.name()));
@@ -1509,7 +1509,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceNotFoundException())
                     .when(workspaceService).removeWorkspaceUser(workspaceId, targetUserId, userId);
 
-            mockMvc.perform(delete("/api/workspaces/{workspaceId}/users/{targetUserId}",
+            mockMvc.perform(delete("/api/v1/workspaces/{workspaceId}/users/{targetUserId}",
                             workspaceId, targetUserId))
                     .andExpect(status().isNotFound())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_NOT_FOUND.name()));
@@ -1530,7 +1530,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceUserNotFoundException())
                     .when(workspaceService).removeWorkspaceUser(workspaceId, targetUserId, userId);
 
-            mockMvc.perform(delete("/api/workspaces/{workspaceId}/users/{targetUserId}",
+            mockMvc.perform(delete("/api/v1/workspaces/{workspaceId}/users/{targetUserId}",
                             workspaceId, targetUserId))
                     .andExpect(status().isNotFound())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_USER_NOT_FOUND.name()));
@@ -1552,7 +1552,7 @@ public class WorkspaceControllerTest {
 
             when(currentUserProvider.getUserId()).thenReturn(userId);
 
-            mockMvc.perform(delete("/api/workspaces/{workspaceId}/users/me", workspaceId))
+            mockMvc.perform(delete("/api/v1/workspaces/{workspaceId}/users/me", workspaceId))
                     .andExpect(status().isNoContent());
 
             verify(currentUserProvider).getUserId();
@@ -1570,7 +1570,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceAccessDeniedException())
                     .when(workspaceService).leaveWorkspace(workspaceId, userId);
 
-            mockMvc.perform(delete("/api/workspaces/{workspaceId}/users/me", workspaceId))
+            mockMvc.perform(delete("/api/v1/workspaces/{workspaceId}/users/me", workspaceId))
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_ACCESS_DENIED.name()));
 
@@ -1589,7 +1589,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceOperationNotAllowedException())
                     .when(workspaceService).leaveWorkspace(workspaceId, userId);
 
-            mockMvc.perform(delete("/api/workspaces/{workspaceId}/users/me", workspaceId))
+            mockMvc.perform(delete("/api/v1/workspaces/{workspaceId}/users/me", workspaceId))
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_OPERATION_NOT_ALLOWED.name()));
 
@@ -1608,7 +1608,7 @@ public class WorkspaceControllerTest {
             doThrow(new WorkspaceNotFoundException())
                     .when(workspaceService).leaveWorkspace(workspaceId, userId);
 
-            mockMvc.perform(delete("/api/workspaces/{workspaceId}/users/me", workspaceId))
+            mockMvc.perform(delete("/api/v1/workspaces/{workspaceId}/users/me", workspaceId))
                     .andExpect(status().isNotFound())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_NOT_FOUND.name()));
 

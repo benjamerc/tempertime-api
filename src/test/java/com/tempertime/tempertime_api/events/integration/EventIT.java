@@ -101,7 +101,7 @@ public class EventIT {
         assertThat(event).isNotNull();
         assertThat(event.id()).isNotNull();
 
-        String eventUrl = "/api/workspaces/" + workspace.id() + "/events/" + event.id();
+        String eventUrl = "/api/v1/workspaces/" + workspace.id() + "/events/" + event.id();
 
         // Owner can see event
         ResponseEntity<EventResponse> ownerEventResponse = restTemplate.exchange(
@@ -162,7 +162,7 @@ public class EventIT {
         assertThat(event).isNotNull();
         assertThat(event.id()).isNotNull();
 
-        String eventUrl = "/api/workspaces/" + workspace.id() + "/events/" + event.id();
+        String eventUrl = "/api/v1/workspaces/" + workspace.id() + "/events/" + event.id();
         String assignUsersUrl = eventUrl + "/users";
 
         // Member cannot see event yet
@@ -226,7 +226,7 @@ public class EventIT {
 
         // Verify that member has access to the event
         ResponseEntity<EventResponse> beforeRemoveResponse = restTemplate.exchange(
-                "/api/workspaces/" + workspace.id() + "/events/" + event.id(),
+                "/api/v1/workspaces/" + workspace.id() + "/events/" + event.id(),
                 HttpMethod.GET,
                 new HttpEntity<>(integrationTestSupport.bearerHeaders(memberTokens.accessToken())),
                 EventResponse.class
@@ -236,7 +236,7 @@ public class EventIT {
 
         // Owner removes member from workspace
         ResponseEntity<Void> removeResponse = restTemplate.exchange(
-                "/api/workspaces/" + workspace.id() + "/users/" + joinResponse.userId(),
+                "/api/v1/workspaces/" + workspace.id() + "/users/" + joinResponse.userId(),
                 HttpMethod.DELETE,
                 new HttpEntity<>(integrationTestSupport.bearerHeaders(ownerTokens.accessToken())),
                 Void.class
@@ -246,7 +246,7 @@ public class EventIT {
 
         // Member can no longer access the workspace
         ResponseEntity<Void> workspaceResponse = restTemplate.exchange(
-                "/api/workspaces/" + workspace.id(),
+                "/api/v1/workspaces/" + workspace.id(),
                 HttpMethod.GET,
                 new HttpEntity<>(integrationTestSupport.bearerHeaders(memberTokens.accessToken())),
                 Void.class
@@ -301,7 +301,7 @@ public class EventIT {
             """;
 
         ResponseEntity<Void> deleteResponse = restTemplate.exchange(
-                "/api/users/me",
+                "/api/v1/users/me",
                 HttpMethod.DELETE,
                 new HttpEntity<>(deleteBody, integrationTestSupport.bearerHeaders(memberTokens.accessToken())),
                 Void.class

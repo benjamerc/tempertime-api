@@ -74,7 +74,7 @@ public class UserEventControllerTest {
             when(userEventService.getUserEvents(eq(userId), any(), any(), any(), any()))
                     .thenReturn(pageResponse);
 
-            mockMvc.perform(get("/api/users/me/events")
+            mockMvc.perform(get("/api/v1/users/me/events")
                             .param("period", "ALL"))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.content").isArray())
@@ -102,7 +102,7 @@ public class UserEventControllerTest {
             when(userEventService.getUserEvents(eq(userId), eq(EventPeriod.DAY), any(), any(), any()))
                     .thenReturn(pageResponse);
 
-            mockMvc.perform(get("/api/users/me/events")
+            mockMvc.perform(get("/api/v1/users/me/events")
                             .param("period", "DAY")
                             .param("timeZone", "America/Argentina/Buenos_Aires"))
                     .andExpect(status().isOk());
@@ -125,7 +125,7 @@ public class UserEventControllerTest {
             when(userEventService.getUserEvents(eq(userId), any(), any(), any(), any()))
                     .thenReturn(pageResponse);
 
-            mockMvc.perform(get("/api/users/me/events")
+            mockMvc.perform(get("/api/v1/users/me/events")
                             .param("period", "ALL"))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.content").isArray())
@@ -146,7 +146,7 @@ public class UserEventControllerTest {
             doThrow(new TimeZoneMissingException())
                     .when(userEventService).getUserEvents(eq(userId), any(), any(), any(), any());
 
-            mockMvc.perform(get("/api/users/me/events")
+            mockMvc.perform(get("/api/v1/users/me/events")
                             .param("period", "DAY"))
                     .andExpect(status().isBadRequest())
                     .andExpect(jsonPath("$.code").value(ErrorCode.TIME_ZONE_MISSING.name()));

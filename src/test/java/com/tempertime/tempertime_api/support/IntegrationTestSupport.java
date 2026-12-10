@@ -23,13 +23,13 @@ public class IntegrationTestSupport {
     public AuthTokenResponse registerAndLogin(String email, String password) {
 
         restTemplate.postForEntity(
-                "/api/auth/register",
+                "/api/v1/auth/register",
                 new AuthRegisterRequest(email, "John", "Doe", password),
                 AuthRegisterResponse.class
         );
 
         ResponseEntity<AuthTokenResponse> loginResponse = restTemplate.postForEntity(
-                "/api/auth/login",
+                "/api/v1/auth/login",
                 new AuthLoginRequest(email, password),
                 AuthTokenResponse.class
         );

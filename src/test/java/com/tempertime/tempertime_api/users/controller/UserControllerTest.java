@@ -70,7 +70,7 @@ public class UserControllerTest {
             when(currentUserProvider.getUserId()).thenReturn(userId);
             when(userService.getProfile(userId)).thenReturn(response);
 
-            mockMvc.perform(get("/api/users/me"))
+            mockMvc.perform(get("/api/v1/users/me"))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.id").value(userId))
                     .andExpect(jsonPath("$.email").value(response.email()))
@@ -106,7 +106,7 @@ public class UserControllerTest {
             when(userService.updateProfile(eq(userId), any()))
                     .thenReturn(response);
 
-            mockMvc.perform(patch("/api/users/me")
+            mockMvc.perform(patch("/api/v1/users/me")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isOk())
@@ -126,7 +126,7 @@ public class UserControllerTest {
             UserUpdateProfileRequest request =
                     new UserUpdateProfileRequest("F", "LastUpdated");
 
-            mockMvc.perform(patch("/api/users/me")
+            mockMvc.perform(patch("/api/v1/users/me")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isBadRequest())
@@ -157,7 +157,7 @@ public class UserControllerTest {
             when(userService.updateProfile(eq(userId), any()))
                     .thenReturn(response);
 
-            mockMvc.perform(patch("/api/users/me")
+            mockMvc.perform(patch("/api/v1/users/me")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isOk())
@@ -176,7 +176,7 @@ public class UserControllerTest {
             UserUpdateProfileRequest request =
                     new UserUpdateProfileRequest("FirstUpdated", "L");
 
-            mockMvc.perform(patch("/api/users/me")
+            mockMvc.perform(patch("/api/v1/users/me")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isBadRequest())
@@ -202,7 +202,7 @@ public class UserControllerTest {
 
             when(currentUserProvider.getUserId()).thenReturn(userId);
 
-            mockMvc.perform(patch("/api/users/me/password")
+            mockMvc.perform(patch("/api/v1/users/me/password")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isNoContent());
@@ -224,7 +224,7 @@ public class UserControllerTest {
             doThrow(new InvalidPasswordException())
                     .when(userService).updatePassword(eq(userId), any());
 
-            mockMvc.perform(patch("/api/users/me/password")
+            mockMvc.perform(patch("/api/v1/users/me/password")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isForbidden())
@@ -242,7 +242,7 @@ public class UserControllerTest {
             UserUpdatePasswordRequest request =
                     new UserUpdatePasswordRequest(UserTestDataProvider.PASSWORD, "123");
 
-            mockMvc.perform(patch("/api/users/me/password")
+            mockMvc.perform(patch("/api/v1/users/me/password")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isBadRequest())
@@ -265,7 +265,7 @@ public class UserControllerTest {
             doThrow(new InvalidPasswordFormatException())
                     .when(userService).updatePassword(eq(userId), any());
 
-            mockMvc.perform(patch("/api/users/me/password")
+            mockMvc.perform(patch("/api/v1/users/me/password")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isBadRequest())
@@ -282,7 +282,7 @@ public class UserControllerTest {
             UserUpdatePasswordRequest request =
                     new UserUpdatePasswordRequest("", "NewPassword123");
 
-            mockMvc.perform(patch("/api/users/me/password")
+            mockMvc.perform(patch("/api/v1/users/me/password")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isBadRequest())
@@ -308,7 +308,7 @@ public class UserControllerTest {
 
             when(currentUserProvider.getUserId()).thenReturn(userId);
 
-            mockMvc.perform(delete("/api/users/me")
+            mockMvc.perform(delete("/api/v1/users/me")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isNoContent());
@@ -324,7 +324,7 @@ public class UserControllerTest {
             UserDeleteAccountRequest request =
                     new UserDeleteAccountRequest("");
 
-            mockMvc.perform(delete("/api/users/me")
+            mockMvc.perform(delete("/api/v1/users/me")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isBadRequest());
@@ -347,7 +347,7 @@ public class UserControllerTest {
             doThrow(new InvalidPasswordException())
                     .when(userService).deleteAccount(eq(userId), any());
 
-            mockMvc.perform(delete("/api/users/me")
+            mockMvc.perform(delete("/api/v1/users/me")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isForbidden())
@@ -372,7 +372,7 @@ public class UserControllerTest {
             doThrow(new WorkspaceOwnerExistsException())
                     .when(userService).deleteAccount(eq(userId), any());
 
-            mockMvc.perform(delete("/api/users/me")
+            mockMvc.perform(delete("/api/v1/users/me")
                             .contentType(MediaType.APPLICATION_JSON)
                             .content(objectMapper.writeValueAsString(request)))
                     .andExpect(status().isConflict())

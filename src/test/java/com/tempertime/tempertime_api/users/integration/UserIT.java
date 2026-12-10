@@ -94,7 +94,7 @@ public class UserIT {
             """;
 
         ResponseEntity<Void> deleteResponse = restTemplate.exchange(
-                "/api/users/me",
+                "/api/v1/users/me",
                 HttpMethod.DELETE,
                 new HttpEntity<>(deleteBody, integrationTestSupport.bearerHeaders(ownerTokens.accessToken())),
                 Void.class
@@ -108,7 +108,7 @@ public class UserIT {
 
         // Verify that the workspace still exists
         ResponseEntity<PageResponse<WorkspaceListItemResponse>> workspacesResponse = restTemplate.exchange(
-                "/api/workspaces",
+                "/api/v1/workspaces",
                 HttpMethod.GET,
                 new HttpEntity<>(integrationTestSupport.bearerHeaders(ownerTokens.accessToken())),
                 new ParameterizedTypeReference<>() {}
@@ -135,7 +135,7 @@ public class UserIT {
 
         // Verify that the original access token works
         ResponseEntity<UserProfileResponse> beforeResponse = restTemplate.exchange(
-                "/api/users/me",
+                "/api/v1/users/me",
                 HttpMethod.GET,
                 new HttpEntity<>(integrationTestSupport.bearerHeaders(originalAccessToken)),
                 UserProfileResponse.class
@@ -154,7 +154,7 @@ public class UserIT {
             """;
 
         ResponseEntity<Void> updatePasswordResponse = restTemplate.exchange(
-                "/api/users/me/password",
+                "/api/v1/users/me/password",
                 HttpMethod.PATCH,
                 new HttpEntity<>(updatePasswordBody, integrationTestSupport.bearerHeaders(originalAccessToken)),
                 Void.class
@@ -169,7 +169,7 @@ public class UserIT {
         );
 
         ResponseEntity<Void> refreshResponse = restTemplate.postForEntity(
-                "/api/auth/refresh",
+                "/api/v1/auth/refresh",
                 refreshRequest,
                 Void.class
         );
@@ -179,7 +179,7 @@ public class UserIT {
 
         // Verify that login works with the new password
         ResponseEntity<AuthTokenResponse> newLoginResponse = restTemplate.postForEntity(
-                "/api/auth/login",
+                "/api/v1/auth/login",
                 new AuthLoginRequest("user@mail.com", "NewPassword456"),
                 AuthTokenResponse.class
         );
@@ -193,7 +193,7 @@ public class UserIT {
 
         // Verify that the new access token works
         ResponseEntity<UserProfileResponse> afterResponse = restTemplate.exchange(
-                "/api/users/me",
+                "/api/v1/users/me",
                 HttpMethod.GET,
                 new HttpEntity<>(integrationTestSupport.bearerHeaders(newAccessToken)),
                 UserProfileResponse.class

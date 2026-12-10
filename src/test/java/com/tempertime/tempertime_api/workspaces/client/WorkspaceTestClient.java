@@ -26,7 +26,7 @@ public class WorkspaceTestClient {
     public WorkspaceCreateResponse createWorkspace(String token) {
 
         return restTemplate.exchange(
-                "/api/workspaces",
+                "/api/v1/workspaces",
                 HttpMethod.POST,
                 new HttpEntity<>(
                         new WorkspaceCreateRequest("Test Workspace", null),
@@ -39,7 +39,7 @@ public class WorkspaceTestClient {
     public WorkspaceJoinResponse joinWorkspace(String token, String inviteCode) {
 
         return restTemplate.exchange(
-                "/api/workspaces/join",
+                "/api/v1/workspaces/join",
                 HttpMethod.POST,
                 new HttpEntity<>(
                         new WorkspaceJoinRequest(inviteCode),

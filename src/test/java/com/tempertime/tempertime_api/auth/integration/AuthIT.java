@@ -58,7 +58,7 @@ public class AuthIT {
         );
 
         ResponseEntity<AuthRegisterResponse> registerResponse = restTemplate.postForEntity(
-                "/api/auth/register",
+                "/api/v1/auth/register",
                 registerRequest,
                 AuthRegisterResponse.class
         );
@@ -73,7 +73,7 @@ public class AuthIT {
         );
 
         ResponseEntity<AuthTokenResponse> loginResponse = restTemplate.postForEntity(
-                "/api/auth/login",
+                "/api/v1/auth/login",
                 loginRequest,
                 AuthTokenResponse.class
         );
@@ -88,7 +88,7 @@ public class AuthIT {
         HttpEntity<Void> request = new HttpEntity<>(integrationTestSupport.bearerHeaders(accessToken));
 
         ResponseEntity<UserProfileResponse> profileResponse = restTemplate.exchange(
-                "/api/users/me",
+                "/api/v1/users/me",
                 HttpMethod.GET,
                 request,
                 UserProfileResponse.class
@@ -110,7 +110,7 @@ public class AuthIT {
         );
 
         restTemplate.postForEntity(
-                "/api/auth/register",
+                "/api/v1/auth/register",
                 registerRequest,
                 AuthRegisterResponse.class
         );
@@ -121,7 +121,7 @@ public class AuthIT {
         );
 
         ResponseEntity<Void> loginResponse = restTemplate.postForEntity(
-                "/api/auth/login",
+                "/api/v1/auth/login",
                 loginRequest,
                 Void.class
         );
@@ -138,7 +138,7 @@ public class AuthIT {
         );
 
         restTemplate.postForEntity(
-                "/api/auth/register",
+                "/api/v1/auth/register",
                 registerRequest,
                 AuthRegisterResponse.class
         );
@@ -149,7 +149,7 @@ public class AuthIT {
         );
 
         ResponseEntity<AuthTokenResponse> loginResponse = restTemplate.postForEntity(
-                "/api/auth/login",
+                "/api/v1/auth/login",
                 loginRequest,
                 AuthTokenResponse.class
         );
@@ -166,7 +166,7 @@ public class AuthIT {
         );
 
         ResponseEntity<AuthTokenResponse> refreshResponse = restTemplate.postForEntity(
-                "/api/auth/refresh",
+                "/api/v1/auth/refresh",
                 refreshRequest,
                 AuthTokenResponse.class
         );
@@ -189,7 +189,7 @@ public class AuthIT {
         );
 
         ResponseEntity<Void> reuseResponse = restTemplate.postForEntity(
-                "/api/auth/refresh",
+                "/api/v1/auth/refresh",
                 oldTokenRequest,
                 Void.class
         );
@@ -200,7 +200,7 @@ public class AuthIT {
         HttpEntity<Void> protectedRequest = new HttpEntity<>(integrationTestSupport.bearerHeaders(newAccessToken));
 
         ResponseEntity<UserProfileResponse> profileResponse = restTemplate.exchange(
-                "/api/users/me",
+                "/api/v1/users/me",
                 HttpMethod.GET,
                 protectedRequest,
                 UserProfileResponse.class
@@ -221,7 +221,7 @@ public class AuthIT {
         );
 
         ResponseEntity<AuthRegisterResponse> registerResponse = restTemplate.exchange(
-                "/api/auth/register",
+                "/api/v1/auth/register",
                 HttpMethod.POST,
                 registerRequest,
                 AuthRegisterResponse.class
@@ -236,7 +236,7 @@ public class AuthIT {
         );
 
         ResponseEntity<AuthTokenResponse> loginResponse = restTemplate.exchange(
-                "/api/auth/login",
+                "/api/v1/auth/login",
                 HttpMethod.POST,
                 loginRequest,
                 AuthTokenResponse.class
@@ -252,7 +252,7 @@ public class AuthIT {
         );
 
         ResponseEntity<AuthTokenResponse> refreshResponse = restTemplate.exchange(
-                "/api/auth/refresh",
+                "/api/v1/auth/refresh",
                 HttpMethod.POST,
                 refreshRequest,
                 AuthTokenResponse.class
@@ -275,7 +275,7 @@ public class AuthIT {
     void shouldReturn401_whenProtectedEndpointIsCalledWithInvalidAccessToken() {
 
         ResponseEntity<String> profileResponse = restTemplate.exchange(
-                "/api/users/me",
+                "/api/v1/users/me",
                 HttpMethod.GET,
                 new HttpEntity<>(integrationTestSupport.bearerHeaders("invalid.access.token")),
                 String.class
@@ -283,6 +283,6 @@ public class AuthIT {
 
         assertThat(profileResponse.getStatusCode()).isEqualTo(HttpStatus.UNAUTHORIZED);
         assertThat(profileResponse.getBody()).contains("\"code\":\"ACCESS_TOKEN_INVALID\"");
-        assertThat(profileResponse.getBody()).contains("\"path\":\"/api/users/me\"");
+        assertThat(profileResponse.getBody()).contains("\"path\":\"/api/v1/users/me\"");
     }
 }

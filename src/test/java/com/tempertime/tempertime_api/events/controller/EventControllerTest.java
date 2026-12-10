@@ -96,7 +96,7 @@ public class EventControllerTest {
             when(currentUserProvider.getUserId()).thenReturn(userId);
             when(eventService.createEvent(eq(workspaceId), eq(userId), any())).thenReturn(response);
 
-            mockMvc.perform(post("/api/workspaces/{workspaceId}/events", workspaceId)
+            mockMvc.perform(post("/api/v1/workspaces/{workspaceId}/events", workspaceId)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("""
                                 {
@@ -121,7 +121,7 @@ public class EventControllerTest {
         @WithMockUser(roles = "USER")
         void shouldReturn400_whenTitleIsMissing() throws Exception {
 
-            mockMvc.perform(post("/api/workspaces/{workspaceId}/events", 1L)
+            mockMvc.perform(post("/api/v1/workspaces/{workspaceId}/events", 1L)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("""
                                 {
@@ -140,7 +140,7 @@ public class EventControllerTest {
         @WithMockUser(roles = "USER")
         void shouldReturn400_whenTitleIsTooShort() throws Exception {
 
-            mockMvc.perform(post("/api/workspaces/{workspaceId}/events", 1L)
+            mockMvc.perform(post("/api/v1/workspaces/{workspaceId}/events", 1L)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("""
                                 {
@@ -160,7 +160,7 @@ public class EventControllerTest {
         @WithMockUser(roles = "USER")
         void shouldReturn400_whenScopeIsMissing() throws Exception {
 
-            mockMvc.perform(post("/api/workspaces/{workspaceId}/events", 1L)
+            mockMvc.perform(post("/api/v1/workspaces/{workspaceId}/events", 1L)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("""
                                 {
@@ -186,7 +186,7 @@ public class EventControllerTest {
             doThrow(new InvalidColorFormatException())
                     .when(eventService).createEvent(eq(workspaceId), eq(userId), any());
 
-            mockMvc.perform(post("/api/workspaces/{workspaceId}/events", workspaceId)
+            mockMvc.perform(post("/api/v1/workspaces/{workspaceId}/events", workspaceId)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("""
                                 {
@@ -214,7 +214,7 @@ public class EventControllerTest {
             doThrow(new EventDateLimitExceededException())
                     .when(eventService).createEvent(eq(workspaceId), eq(userId), any());
 
-            mockMvc.perform(post("/api/workspaces/{workspaceId}/events", workspaceId)
+            mockMvc.perform(post("/api/v1/workspaces/{workspaceId}/events", workspaceId)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("""
                                 {
@@ -241,7 +241,7 @@ public class EventControllerTest {
             doThrow(new WorkspaceAccessDeniedException())
                     .when(eventService).createEvent(eq(workspaceId), eq(userId), any());
 
-            mockMvc.perform(post("/api/workspaces/{workspaceId}/events", workspaceId)
+            mockMvc.perform(post("/api/v1/workspaces/{workspaceId}/events", workspaceId)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("""
                                 {
@@ -268,7 +268,7 @@ public class EventControllerTest {
             doThrow(new WorkspaceRoleDeniedException())
                     .when(eventService).createEvent(eq(workspaceId), eq(userId), any());
 
-            mockMvc.perform(post("/api/workspaces/{workspaceId}/events", workspaceId)
+            mockMvc.perform(post("/api/v1/workspaces/{workspaceId}/events", workspaceId)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("""
                                 {
@@ -295,7 +295,7 @@ public class EventControllerTest {
             doThrow(new WorkspaceNotFoundException())
                     .when(eventService).createEvent(eq(workspaceId), eq(userId), any());
 
-            mockMvc.perform(post("/api/workspaces/{workspaceId}/events", workspaceId)
+            mockMvc.perform(post("/api/v1/workspaces/{workspaceId}/events", workspaceId)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("""
                                 {
@@ -334,7 +334,7 @@ public class EventControllerTest {
             when(eventService.getEvents(eq(workspaceId), eq(userId), any(), any(), any(), any()))
                     .thenReturn(pageResponse);
 
-            mockMvc.perform(get("/api/workspaces/{workspaceId}/events", workspaceId))
+            mockMvc.perform(get("/api/v1/workspaces/{workspaceId}/events", workspaceId))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.content").isArray())
                     .andExpect(jsonPath("$.content[0].id").value(event.getId()))
@@ -360,7 +360,7 @@ public class EventControllerTest {
             when(eventService.getEvents(eq(workspaceId), eq(userId), eq(EventPeriod.DAY), any(), any(), any()))
                     .thenReturn(pageResponse);
 
-            mockMvc.perform(get("/api/workspaces/{workspaceId}/events", workspaceId)
+            mockMvc.perform(get("/api/v1/workspaces/{workspaceId}/events", workspaceId)
                             .param("period", "DAY")
                             .param("timeZone", "America/Argentina/Buenos_Aires"))
                     .andExpect(status().isOk());
@@ -379,7 +379,7 @@ public class EventControllerTest {
             doThrow(new TimeZoneMissingException())
                     .when(eventService).getEvents(eq(workspaceId), eq(userId), any(), any(), any(), any());
 
-            mockMvc.perform(get("/api/workspaces/{workspaceId}/events", workspaceId)
+            mockMvc.perform(get("/api/v1/workspaces/{workspaceId}/events", workspaceId)
                             .param("period", "DAY"))
                     .andExpect(status().isBadRequest())
                     .andExpect(jsonPath("$.code").value(ErrorCode.TIME_ZONE_MISSING.name()));
@@ -399,7 +399,7 @@ public class EventControllerTest {
             doThrow(new WorkspaceAccessDeniedException())
                     .when(eventService).getEvents(eq(workspaceId), eq(userId), any(), any(), any(), any());
 
-            mockMvc.perform(get("/api/workspaces/{workspaceId}/events", workspaceId))
+            mockMvc.perform(get("/api/v1/workspaces/{workspaceId}/events", workspaceId))
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_ACCESS_DENIED.name()));
 
@@ -418,7 +418,7 @@ public class EventControllerTest {
             doThrow(new WorkspaceNotFoundException())
                     .when(eventService).getEvents(eq(workspaceId), eq(userId), any(), any(), any(), any());
 
-            mockMvc.perform(get("/api/workspaces/{workspaceId}/events", workspaceId))
+            mockMvc.perform(get("/api/v1/workspaces/{workspaceId}/events", workspaceId))
                     .andExpect(status().isNotFound())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_NOT_FOUND.name()));
 
@@ -438,7 +438,7 @@ public class EventControllerTest {
                     new IllegalArgumentException(new PathElementException("Could not resolve attribute 'foo'"))))
                     .when(eventService).getEvents(eq(workspaceId), eq(userId), any(), any(), any(), any());
 
-            mockMvc.perform(get("/api/workspaces/{workspaceId}/events", workspaceId)
+            mockMvc.perform(get("/api/v1/workspaces/{workspaceId}/events", workspaceId)
                             .param("sort", "foo"))
                     .andExpect(status().isBadRequest())
                     .andExpect(jsonPath("$.code").value(ErrorCode.INVALID_REQUEST_PARAMETER.name()));
@@ -458,7 +458,7 @@ public class EventControllerTest {
                     "Sort expression 'LENGTH(title): ASC' must only contain property references"))
                     .when(eventService).getEvents(eq(workspaceId), eq(userId), any(), any(), any(), any());
 
-            mockMvc.perform(get("/api/workspaces/{workspaceId}/events", workspaceId)
+            mockMvc.perform(get("/api/v1/workspaces/{workspaceId}/events", workspaceId)
                             .param("sort", "LENGTH(title)"))
                     .andExpect(status().isBadRequest())
                     .andExpect(jsonPath("$.code").value(ErrorCode.INVALID_REQUEST_PARAMETER.name()));
@@ -477,7 +477,7 @@ public class EventControllerTest {
             doThrow(new InvalidDataAccessApiUsageException("The given id must not be null"))
                     .when(eventService).getEvents(eq(workspaceId), eq(userId), any(), any(), any(), any());
 
-            mockMvc.perform(get("/api/workspaces/{workspaceId}/events", workspaceId))
+            mockMvc.perform(get("/api/v1/workspaces/{workspaceId}/events", workspaceId))
                     .andExpect(status().isInternalServerError())
                     .andExpect(jsonPath("$.code").value(ErrorCode.INTERNAL_ERROR.name()));
 
@@ -503,7 +503,7 @@ public class EventControllerTest {
             when(currentUserProvider.getUserId()).thenReturn(userId);
             when(eventService.getEvent(workspaceId, eventId, userId)).thenReturn(response);
 
-            mockMvc.perform(get("/api/workspaces/{workspaceId}/events/{eventId}",
+            mockMvc.perform(get("/api/v1/workspaces/{workspaceId}/events/{eventId}",
                             workspaceId, eventId))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.id").value(eventId))
@@ -531,7 +531,7 @@ public class EventControllerTest {
             doThrow(new WorkspaceAccessDeniedException())
                     .when(eventService).getEvent(workspaceId, eventId, userId);
 
-            mockMvc.perform(get("/api/workspaces/{workspaceId}/events/{eventId}",
+            mockMvc.perform(get("/api/v1/workspaces/{workspaceId}/events/{eventId}",
                             workspaceId, eventId))
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_ACCESS_DENIED.name()));
@@ -552,7 +552,7 @@ public class EventControllerTest {
             doThrow(new EventAccessDeniedException())
                     .when(eventService).getEvent(workspaceId, eventId, userId);
 
-            mockMvc.perform(get("/api/workspaces/{workspaceId}/events/{eventId}",
+            mockMvc.perform(get("/api/v1/workspaces/{workspaceId}/events/{eventId}",
                             workspaceId, eventId))
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value(ErrorCode.EVENT_ACCESS_DENIED.name()));
@@ -573,7 +573,7 @@ public class EventControllerTest {
             doThrow(new WorkspaceNotFoundException())
                     .when(eventService).getEvent(workspaceId, eventId, userId);
 
-            mockMvc.perform(get("/api/workspaces/{workspaceId}/events/{eventId}",
+            mockMvc.perform(get("/api/v1/workspaces/{workspaceId}/events/{eventId}",
                             workspaceId, eventId))
                     .andExpect(status().isNotFound())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_NOT_FOUND.name()));
@@ -594,7 +594,7 @@ public class EventControllerTest {
             doThrow(new EventNotFoundException())
                     .when(eventService).getEvent(workspaceId, eventId, userId);
 
-            mockMvc.perform(get("/api/workspaces/{workspaceId}/events/{eventId}",
+            mockMvc.perform(get("/api/v1/workspaces/{workspaceId}/events/{eventId}",
                             workspaceId, eventId))
                     .andExpect(status().isNotFound())
                     .andExpect(jsonPath("$.code").value(ErrorCode.EVENT_NOT_FOUND.name()));
@@ -623,7 +623,7 @@ public class EventControllerTest {
             when(eventService.updateEvent(eq(workspaceId), eq(eventId), eq(userId), any()))
                     .thenReturn(response);
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}/events/{eventId}",
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}/events/{eventId}",
                             workspaceId, eventId)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("""
@@ -649,7 +649,7 @@ public class EventControllerTest {
         @WithMockUser(roles = "USER")
         void shouldReturn400_whenTitleIsTooShort() throws Exception {
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}/events/{eventId}", 1L, 1L)
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}/events/{eventId}", 1L, 1L)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("""
                                 {
@@ -675,7 +675,7 @@ public class EventControllerTest {
             doThrow(new InvalidColorFormatException())
                     .when(eventService).updateEvent(eq(workspaceId), eq(eventId), eq(userId), any());
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}/events/{eventId}",
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}/events/{eventId}",
                             workspaceId, eventId)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("""
@@ -702,7 +702,7 @@ public class EventControllerTest {
             doThrow(new EventDateLimitExceededException())
                     .when(eventService).updateEvent(eq(workspaceId), eq(eventId), eq(userId), any());
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}/events/{eventId}",
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}/events/{eventId}",
                             workspaceId, eventId)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("""
@@ -729,7 +729,7 @@ public class EventControllerTest {
             doThrow(new WorkspaceAccessDeniedException())
                     .when(eventService).updateEvent(eq(workspaceId), eq(eventId), eq(userId), any());
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}/events/{eventId}",
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}/events/{eventId}",
                             workspaceId, eventId)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("""
@@ -756,7 +756,7 @@ public class EventControllerTest {
             doThrow(new WorkspaceRoleDeniedException())
                     .when(eventService).updateEvent(eq(workspaceId), eq(eventId), eq(userId), any());
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}/events/{eventId}",
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}/events/{eventId}",
                             workspaceId, eventId)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("""
@@ -783,7 +783,7 @@ public class EventControllerTest {
             doThrow(new WorkspaceNotFoundException())
                     .when(eventService).updateEvent(eq(workspaceId), eq(eventId), eq(userId), any());
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}/events/{eventId}",
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}/events/{eventId}",
                             workspaceId, eventId)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("""
@@ -810,7 +810,7 @@ public class EventControllerTest {
             doThrow(new EventNotFoundException())
                     .when(eventService).updateEvent(eq(workspaceId), eq(eventId), eq(userId), any());
 
-            mockMvc.perform(patch("/api/workspaces/{workspaceId}/events/{eventId}",
+            mockMvc.perform(patch("/api/v1/workspaces/{workspaceId}/events/{eventId}",
                             workspaceId, eventId)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("""
@@ -839,7 +839,7 @@ public class EventControllerTest {
 
             when(currentUserProvider.getUserId()).thenReturn(userId);
 
-            mockMvc.perform(delete("/api/workspaces/{workspaceId}/events/{eventId}",
+            mockMvc.perform(delete("/api/v1/workspaces/{workspaceId}/events/{eventId}",
                             workspaceId, eventId))
                     .andExpect(status().isNoContent());
 
@@ -859,7 +859,7 @@ public class EventControllerTest {
             doThrow(new WorkspaceAccessDeniedException())
                     .when(eventService).deleteEvent(workspaceId, eventId, userId);
 
-            mockMvc.perform(delete("/api/workspaces/{workspaceId}/events/{eventId}",
+            mockMvc.perform(delete("/api/v1/workspaces/{workspaceId}/events/{eventId}",
                             workspaceId, eventId))
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_ACCESS_DENIED.name()));
@@ -880,7 +880,7 @@ public class EventControllerTest {
             doThrow(new WorkspaceRoleDeniedException())
                     .when(eventService).deleteEvent(workspaceId, eventId, userId);
 
-            mockMvc.perform(delete("/api/workspaces/{workspaceId}/events/{eventId}",
+            mockMvc.perform(delete("/api/v1/workspaces/{workspaceId}/events/{eventId}",
                             workspaceId, eventId))
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_ROLE_DENIED.name()));
@@ -901,7 +901,7 @@ public class EventControllerTest {
             doThrow(new WorkspaceNotFoundException())
                     .when(eventService).deleteEvent(workspaceId, eventId, userId);
 
-            mockMvc.perform(delete("/api/workspaces/{workspaceId}/events/{eventId}",
+            mockMvc.perform(delete("/api/v1/workspaces/{workspaceId}/events/{eventId}",
                             workspaceId, eventId))
                     .andExpect(status().isNotFound())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_NOT_FOUND.name()));
@@ -922,7 +922,7 @@ public class EventControllerTest {
             doThrow(new EventNotFoundException())
                     .when(eventService).deleteEvent(workspaceId, eventId, userId);
 
-            mockMvc.perform(delete("/api/workspaces/{workspaceId}/events/{eventId}",
+            mockMvc.perform(delete("/api/v1/workspaces/{workspaceId}/events/{eventId}",
                             workspaceId, eventId))
                     .andExpect(status().isNotFound())
                     .andExpect(jsonPath("$.code").value(ErrorCode.EVENT_NOT_FOUND.name()));
@@ -950,7 +950,7 @@ public class EventControllerTest {
             when(eventService.assignUsersToEvent(eq(workspaceId), eq(eventId), eq(userId), any()))
                     .thenReturn(response);
 
-            mockMvc.perform(post("/api/workspaces/{workspaceId}/events/{eventId}/users",
+            mockMvc.perform(post("/api/v1/workspaces/{workspaceId}/events/{eventId}/users",
                             workspaceId, eventId)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("""
@@ -972,7 +972,7 @@ public class EventControllerTest {
         @WithMockUser(roles = "USER")
         void shouldReturn400_whenUserIdsIsEmpty() throws Exception {
 
-            mockMvc.perform(post("/api/workspaces/{workspaceId}/events/{eventId}/users", 1L, 1L)
+            mockMvc.perform(post("/api/v1/workspaces/{workspaceId}/events/{eventId}/users", 1L, 1L)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("""
                                 {
@@ -990,7 +990,7 @@ public class EventControllerTest {
         @WithMockUser(roles = "USER")
         void shouldReturn400_whenUserIdsIsMissing() throws Exception {
 
-            mockMvc.perform(post("/api/workspaces/{workspaceId}/events/{eventId}/users", 1L, 1L)
+            mockMvc.perform(post("/api/v1/workspaces/{workspaceId}/events/{eventId}/users", 1L, 1L)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("""
                                 {}
@@ -1015,7 +1015,7 @@ public class EventControllerTest {
             doThrow(new WorkspaceAccessDeniedException())
                     .when(eventService).assignUsersToEvent(eq(workspaceId), eq(eventId), eq(userId), any());
 
-            mockMvc.perform(post("/api/workspaces/{workspaceId}/events/{eventId}/users",
+            mockMvc.perform(post("/api/v1/workspaces/{workspaceId}/events/{eventId}/users",
                             workspaceId, eventId)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("""
@@ -1043,7 +1043,7 @@ public class EventControllerTest {
             doThrow(new WorkspaceRoleDeniedException())
                     .when(eventService).assignUsersToEvent(eq(workspaceId), eq(eventId), eq(userId), any());
 
-            mockMvc.perform(post("/api/workspaces/{workspaceId}/events/{eventId}/users",
+            mockMvc.perform(post("/api/v1/workspaces/{workspaceId}/events/{eventId}/users",
                             workspaceId, eventId)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("""
@@ -1071,7 +1071,7 @@ public class EventControllerTest {
             doThrow(new WorkspaceNotFoundException())
                     .when(eventService).assignUsersToEvent(eq(workspaceId), eq(eventId), eq(userId), any());
 
-            mockMvc.perform(post("/api/workspaces/{workspaceId}/events/{eventId}/users",
+            mockMvc.perform(post("/api/v1/workspaces/{workspaceId}/events/{eventId}/users",
                             workspaceId, eventId)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("""
@@ -1099,7 +1099,7 @@ public class EventControllerTest {
             doThrow(new EventNotFoundException())
                     .when(eventService).assignUsersToEvent(eq(workspaceId), eq(eventId), eq(userId), any());
 
-            mockMvc.perform(post("/api/workspaces/{workspaceId}/events/{eventId}/users",
+            mockMvc.perform(post("/api/v1/workspaces/{workspaceId}/events/{eventId}/users",
                             workspaceId, eventId)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("""
@@ -1127,7 +1127,7 @@ public class EventControllerTest {
             doThrow(new EventNotAssignableException())
                     .when(eventService).assignUsersToEvent(eq(workspaceId), eq(eventId), eq(userId), any());
 
-            mockMvc.perform(post("/api/workspaces/{workspaceId}/events/{eventId}/users",
+            mockMvc.perform(post("/api/v1/workspaces/{workspaceId}/events/{eventId}/users",
                             workspaceId, eventId)
                             .contentType(MediaType.APPLICATION_JSON)
                             .content("""
@@ -1166,7 +1166,7 @@ public class EventControllerTest {
             when(eventService.getEventAssignedUsers(eq(workspaceId), eq(eventId), eq(userId), any()))
                     .thenReturn(pageResponse);
 
-            mockMvc.perform(get("/api/workspaces/{workspaceId}/events/{eventId}/users",
+            mockMvc.perform(get("/api/v1/workspaces/{workspaceId}/events/{eventId}/users",
                             workspaceId, eventId))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.content").isArray())
@@ -1191,7 +1191,7 @@ public class EventControllerTest {
             doThrow(new WorkspaceAccessDeniedException())
                     .when(eventService).getEventAssignedUsers(eq(workspaceId), eq(eventId), eq(userId), any());
 
-            mockMvc.perform(get("/api/workspaces/{workspaceId}/events/{eventId}/users",
+            mockMvc.perform(get("/api/v1/workspaces/{workspaceId}/events/{eventId}/users",
                             workspaceId, eventId))
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_ACCESS_DENIED.name()));
@@ -1212,7 +1212,7 @@ public class EventControllerTest {
             doThrow(new EventAccessDeniedException())
                     .when(eventService).getEventAssignedUsers(eq(workspaceId), eq(eventId), eq(userId), any());
 
-            mockMvc.perform(get("/api/workspaces/{workspaceId}/events/{eventId}/users",
+            mockMvc.perform(get("/api/v1/workspaces/{workspaceId}/events/{eventId}/users",
                             workspaceId, eventId))
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value(ErrorCode.EVENT_ACCESS_DENIED.name()));
@@ -1233,7 +1233,7 @@ public class EventControllerTest {
             doThrow(new WorkspaceNotFoundException())
                     .when(eventService).getEventAssignedUsers(eq(workspaceId), eq(eventId), eq(userId), any());
 
-            mockMvc.perform(get("/api/workspaces/{workspaceId}/events/{eventId}/users",
+            mockMvc.perform(get("/api/v1/workspaces/{workspaceId}/events/{eventId}/users",
                             workspaceId, eventId))
                     .andExpect(status().isNotFound())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_NOT_FOUND.name()));
@@ -1254,7 +1254,7 @@ public class EventControllerTest {
             doThrow(new EventNotFoundException())
                     .when(eventService).getEventAssignedUsers(eq(workspaceId), eq(eventId), eq(userId), any());
 
-            mockMvc.perform(get("/api/workspaces/{workspaceId}/events/{eventId}/users",
+            mockMvc.perform(get("/api/v1/workspaces/{workspaceId}/events/{eventId}/users",
                             workspaceId, eventId))
                     .andExpect(status().isNotFound())
                     .andExpect(jsonPath("$.code").value(ErrorCode.EVENT_NOT_FOUND.name()));
@@ -1275,7 +1275,7 @@ public class EventControllerTest {
             doThrow(new PropertyReferenceException("foo", TypeInformation.of(EventUser.class), List.of()))
                     .when(eventService).getEventAssignedUsers(eq(workspaceId), eq(eventId), eq(userId), any());
 
-            mockMvc.perform(get("/api/workspaces/{workspaceId}/events/{eventId}/users",
+            mockMvc.perform(get("/api/v1/workspaces/{workspaceId}/events/{eventId}/users",
                             workspaceId, eventId)
                             .param("sort", "foo"))
                     .andExpect(status().isBadRequest())
@@ -1299,7 +1299,7 @@ public class EventControllerTest {
 
             when(currentUserProvider.getUserId()).thenReturn(userId);
 
-            mockMvc.perform(delete("/api/workspaces/{workspaceId}/events/{eventId}/users/{targetUserId}",
+            mockMvc.perform(delete("/api/v1/workspaces/{workspaceId}/events/{eventId}/users/{targetUserId}",
                             workspaceId, eventId, targetUserId))
                     .andExpect(status().isNoContent());
 
@@ -1320,7 +1320,7 @@ public class EventControllerTest {
             doThrow(new WorkspaceAccessDeniedException())
                     .when(eventService).deleteUserFromEvent(workspaceId, eventId, targetUserId, userId);
 
-            mockMvc.perform(delete("/api/workspaces/{workspaceId}/events/{eventId}/users/{targetUserId}",
+            mockMvc.perform(delete("/api/v1/workspaces/{workspaceId}/events/{eventId}/users/{targetUserId}",
                             workspaceId, eventId, targetUserId))
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_ACCESS_DENIED.name()));
@@ -1342,7 +1342,7 @@ public class EventControllerTest {
             doThrow(new WorkspaceRoleDeniedException())
                     .when(eventService).deleteUserFromEvent(workspaceId, eventId, targetUserId, userId);
 
-            mockMvc.perform(delete("/api/workspaces/{workspaceId}/events/{eventId}/users/{targetUserId}",
+            mockMvc.perform(delete("/api/v1/workspaces/{workspaceId}/events/{eventId}/users/{targetUserId}",
                             workspaceId, eventId, targetUserId))
                     .andExpect(status().isForbidden())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_ROLE_DENIED.name()));
@@ -1364,7 +1364,7 @@ public class EventControllerTest {
             doThrow(new WorkspaceNotFoundException())
                     .when(eventService).deleteUserFromEvent(workspaceId, eventId, targetUserId, userId);
 
-            mockMvc.perform(delete("/api/workspaces/{workspaceId}/events/{eventId}/users/{targetUserId}",
+            mockMvc.perform(delete("/api/v1/workspaces/{workspaceId}/events/{eventId}/users/{targetUserId}",
                             workspaceId, eventId, targetUserId))
                     .andExpect(status().isNotFound())
                     .andExpect(jsonPath("$.code").value(ErrorCode.WORKSPACE_NOT_FOUND.name()));
@@ -1386,7 +1386,7 @@ public class EventControllerTest {
             doThrow(new EventNotFoundException())
                     .when(eventService).deleteUserFromEvent(workspaceId, eventId, targetUserId, userId);
 
-            mockMvc.perform(delete("/api/workspaces/{workspaceId}/events/{eventId}/users/{targetUserId}",
+            mockMvc.perform(delete("/api/v1/workspaces/{workspaceId}/events/{eventId}/users/{targetUserId}",
                             workspaceId, eventId, targetUserId))
                     .andExpect(status().isNotFound())
                     .andExpect(jsonPath("$.code").value(ErrorCode.EVENT_NOT_FOUND.name()));
@@ -1408,7 +1408,7 @@ public class EventControllerTest {
             doThrow(new UserNotAssignedToEventException())
                     .when(eventService).deleteUserFromEvent(workspaceId, eventId, targetUserId, userId);
 
-            mockMvc.perform(delete("/api/workspaces/{workspaceId}/events/{eventId}/users/{targetUserId}",
+            mockMvc.perform(delete("/api/v1/workspaces/{workspaceId}/events/{eventId}/users/{targetUserId}",
                             workspaceId, eventId, targetUserId))
                     .andExpect(status().isNotFound())
                     .andExpect(jsonPath("$.code").value(ErrorCode.USER_NOT_ASSIGNED_TO_EVENT.name()));
@@ -1430,7 +1430,7 @@ public class EventControllerTest {
             doThrow(new EventNotAssignableException())
                     .when(eventService).deleteUserFromEvent(workspaceId, eventId, targetUserId, userId);
 
-            mockMvc.perform(delete("/api/workspaces/{workspaceId}/events/{eventId}/users/{targetUserId}",
+            mockMvc.perform(delete("/api/v1/workspaces/{workspaceId}/events/{eventId}/users/{targetUserId}",
                             workspaceId, eventId, targetUserId))
                     .andExpect(status().isConflict())
                     .andExpect(jsonPath("$.code").value(ErrorCode.EVENT_NOT_ASSIGNABLE.name()));

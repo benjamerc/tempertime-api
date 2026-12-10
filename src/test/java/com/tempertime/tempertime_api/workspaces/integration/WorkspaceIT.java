@@ -87,7 +87,7 @@ public class WorkspaceIT {
         WorkspaceJoinRequest joinRequest = new WorkspaceJoinRequest(workspace.inviteCode());
 
         ResponseEntity<WorkspaceJoinResponse> joinResponse = restTemplate.exchange(
-                "/api/workspaces/join",
+                "/api/v1/workspaces/join",
                 HttpMethod.POST,
                 new HttpEntity<>(joinRequest, integrationTestSupport.bearerHeaders(memberTokens.accessToken())),
                 WorkspaceJoinResponse.class
@@ -100,7 +100,7 @@ public class WorkspaceIT {
 
         // Verify that the member can see the workspace
         ResponseEntity<WorkspaceDetailResponse> detailResponse = restTemplate.exchange(
-                "/api/workspaces/" + workspace.id(),
+                "/api/v1/workspaces/" + workspace.id(),
                 HttpMethod.GET,
                 new HttpEntity<>(integrationTestSupport.bearerHeaders(memberTokens.accessToken())),
                 WorkspaceDetailResponse.class
@@ -118,7 +118,7 @@ public class WorkspaceIT {
         WorkspaceCreateResponse workspace = workspaceTestClient.createWorkspace(ownerTokens.accessToken());
 
         ResponseEntity<Void> deleteResponse = restTemplate.exchange(
-                "/api/workspaces/" + workspace.id(),
+                "/api/v1/workspaces/" + workspace.id(),
                 HttpMethod.DELETE,
                 new HttpEntity<>(integrationTestSupport.bearerHeaders(ownerTokens.accessToken())),
                 Void.class
@@ -128,7 +128,7 @@ public class WorkspaceIT {
 
         // Verify that the workspace still exists
         ResponseEntity<WorkspaceDetailResponse> detailResponse = restTemplate.exchange(
-                "/api/workspaces/" + workspace.id(),
+                "/api/v1/workspaces/" + workspace.id(),
                 HttpMethod.GET,
                 new HttpEntity<>(integrationTestSupport.bearerHeaders(ownerTokens.accessToken())),
                 WorkspaceDetailResponse.class
@@ -144,7 +144,7 @@ public class WorkspaceIT {
         WorkspaceCreateResponse workspace = workspaceTestClient.createWorkspace(ownerTokens.accessToken());
 
         ResponseEntity<Void> leaveResponse = restTemplate.exchange(
-                "/api/workspaces/" + workspace.id() + "/users/me",
+                "/api/v1/workspaces/" + workspace.id() + "/users/me",
                 HttpMethod.DELETE,
                 new HttpEntity<>(integrationTestSupport.bearerHeaders(ownerTokens.accessToken())),
                 Void.class
@@ -154,7 +154,7 @@ public class WorkspaceIT {
 
         // Verify that the owner is still in the workspace
         ResponseEntity<WorkspaceDetailResponse> detailResponse = restTemplate.exchange(
-                "/api/workspaces/" + workspace.id(),
+                "/api/v1/workspaces/" + workspace.id(),
                 HttpMethod.GET,
                 new HttpEntity<>(integrationTestSupport.bearerHeaders(ownerTokens.accessToken())),
                 WorkspaceDetailResponse.class
@@ -179,7 +179,7 @@ public class WorkspaceIT {
         WorkspaceJoinRequest joinRequest = new WorkspaceJoinRequest(workspace.inviteCode());
 
         restTemplate.exchange(
-                "/api/workspaces/join",
+                "/api/v1/workspaces/join",
                 HttpMethod.POST,
                 new HttpEntity<>(joinRequest, integrationTestSupport.bearerHeaders(memberTokens.accessToken())),
                 WorkspaceJoinResponse.class
@@ -187,7 +187,7 @@ public class WorkspaceIT {
 
         // Member leaves workspace
         ResponseEntity<Void> leaveResponse = restTemplate.exchange(
-                "/api/workspaces/" + workspace.id() + "/users/me",
+                "/api/v1/workspaces/" + workspace.id() + "/users/me",
                 HttpMethod.DELETE,
                 new HttpEntity<>(integrationTestSupport.bearerHeaders(memberTokens.accessToken())),
                 Void.class
@@ -197,7 +197,7 @@ public class WorkspaceIT {
 
         // Verify that the member can no longer see the workspace
         ResponseEntity<Void> detailResponse = restTemplate.exchange(
-                "/api/workspaces/" + workspace.id(),
+                "/api/v1/workspaces/" + workspace.id(),
                 HttpMethod.GET,
                 new HttpEntity<>(integrationTestSupport.bearerHeaders(memberTokens.accessToken())),
                 Void.class
