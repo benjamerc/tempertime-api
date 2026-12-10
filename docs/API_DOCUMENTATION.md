@@ -72,8 +72,9 @@ The API has 32 endpoints. The interactive documentation (Swagger UI) is at `/swa
 ### 0.2 Base URL and format
 
 - **Base URL (local):** `http://localhost:8080/api/v1`. It includes the API version. The port is Spring Boot's default, because the application configures no port. All endpoint paths in this document are relative to the base URL, for example `/auth/login`.
-- **`$BASE_URL` in `curl` examples:** it stands for the base URL. Set it once with `export BASE_URL=http://localhost:8080/api/v1`.
-- **Versioning:** the API has no version segment and no version header.
+- **`$BASE_URL` in `curl` examples:** it stands for the base URL. Set it once with `export BASE_URL=http://localhost:8080/api/v1`. For another environment, this value is the only thing to change.
+- **Production:** the API is also deployed at `https://tempertime-api.onrender.com/api/v1`. To use it, set `export BASE_URL=https://tempertime-api.onrender.com/api/v1`.
+- **Versioning:** the API version is the `/v1` segment of the base URL. There is no version header.
 - **Content types:** request and response bodies are JSON (`application/json`).
 - **Successful responses with no body (status only, `204 No Content`):**
   - `POST /auth/logout`

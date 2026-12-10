@@ -1,21 +1,25 @@
-# Tempertime API
+# Tempertime
 
-![Java](https://img.shields.io/badge/Java-17-orange)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.5.10-6DB33F)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-4169E1)
-![Flyway](https://img.shields.io/badge/Flyway-migrations-CC0200)
-![JWT](https://img.shields.io/badge/Auth-JWT-black)
-![OpenAPI](https://img.shields.io/badge/OpenAPI-3.1.0-6BA539)
-![Docker](https://img.shields.io/badge/Docker-2496ED)
-![Testcontainers](https://img.shields.io/badge/Testcontainers-integration_tests-291A3F)
-![Tests](https://img.shields.io/badge/Tests-553-success)
+REST API for collaborative event and workspace management, built with Java and Spring Boot.
+
+**Live demo:** https://tempertime-web.vercel.app
+
+**Live API:** `https://tempertime-api.onrender.com/api/v1`. It runs on a free plan, so the first request after a period of inactivity can take a couple of minutes.
+
+![Java](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5.10-6DB33F?logo=springboot&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-4169E1?logo=postgresql&logoColor=white)
+![Flyway](https://img.shields.io/badge/Flyway-CC0200?logo=flyway&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-000000?logo=jsonwebtokens&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+![OpenAPI](https://img.shields.io/badge/OpenAPI-3.1.0-6BA539?logo=openapiinitiative&logoColor=white)
+![Testcontainers](https://img.shields.io/badge/Testcontainers-291A3F)
+![Tests](https://img.shields.io/badge/tests-553%20passing-brightgreen)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 
 ---
 
 ## Project Overview
-
-REST API for collaborative event and workspace management, built with Java and Spring Boot.
 
 Users create **workspaces**, invite other people with a secure invite code, and organize **events** inside each workspace. An event is either **global** (every workspace user takes part) or **specific** (the owner plus the users the owner assigns). Every user can then see their own agenda, per workspace or across all their workspaces, by day, week or month in their own time zone.
 
